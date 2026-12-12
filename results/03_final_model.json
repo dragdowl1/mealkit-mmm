@@ -1,0 +1,236 @@
+{
+ "convergence building fit": {
+  "draws per chain": 3000,
+  "largest R-hat": 1.0013910631929124,
+  "smallest bulk sample size": 2666.0241543199486,
+  "smallest tail sample size": 2637.5117238664393,
+  "divergent draws": 0,
+  "draws at maximum tree depth": 0,
+  "smallest energy diagnostic": 0.8485105386109841,
+  "largest error of a mean, in posterior standard deviations": 0.02071083378305872,
+  "passed": true
+ },
+ "convergence by draws": {
+  "largest R-hat": {
+   "500": 1.0093472882216128,
+   "1000": 1.006835759377496,
+   "2000": 1.0027922886402767,
+   "3000": 1.0013910631929124
+  },
+  "smallest bulk sample size": {
+   "500": 568.5182372593758,
+   "1000": 1062.158673827136,
+   "2000": 1793.4465450653097,
+   "3000": 2666.0241543199486
+  },
+  "smallest tail sample size": {
+   "500": 640.6442479584526,
+   "1000": 1149.4382401368352,
+   "2000": 1854.577672242997,
+   "3000": 2637.5117238664393
+  },
+  "divergent draws": {
+   "500": 0,
+   "1000": 0,
+   "2000": 0,
+   "3000": 0
+  },
+  "draws at maximum tree depth": {
+   "500": 0,
+   "1000": 0,
+   "2000": 0,
+   "3000": 0
+  },
+  "smallest energy diagnostic": {
+   "500": 0.8455869957389659,
+   "1000": 0.8520237205569334,
+   "2000": 0.8318419103800542,
+   "3000": 0.8485105386109841
+  },
+  "largest error of a mean, in posterior standard deviations": {
+   "500": 0.04269855698749738,
+   "1000": 0.03170443992758911,
+   "2000": 0.025041867184109334,
+   "3000": 0.02071083378305872
+  }
+ },
+ "chain gaps": {
+  "between chains": 0.12100380309487313,
+  "between halves": 0.12434179307231855
+ },
+ "control effects": {
+  "effect of one standard deviation on the baseline, percent": {
+   "promo_discount": 6.9603456730879865,
+   "competitor_promo_index": -2.130449923861677,
+   "log_search_index": 7.233816864429254,
+   "holiday_days": -2.279401855096219,
+   "school_break": -1.9235992951948777
+  },
+  "low": {
+   "promo_discount": 6.4416343899537765,
+   "competitor_promo_index": -2.547560741439947,
+   "log_search_index": 6.516176501011861,
+   "holiday_days": -2.730815940873854,
+   "school_break": -2.3912122243058387
+  },
+  "high": {
+   "promo_discount": 7.609614597657455,
+   "competitor_promo_index": -1.7417186655473982,
+   "log_search_index": 8.070554642722572,
+   "holiday_days": -1.827060490839394,
+   "school_break": -1.4666134662865482
+  }
+ },
+ "prior against posterior": {
+  "cost prior centre": {
+   "search": 7.275925899893804,
+   "social": 7.275925899893804,
+   "video": 7.275925899893804,
+   "influencer": 7.275925899893804,
+   "blogs": 7.275925899893804
+  },
+  "cost median": {
+   "search": 14.891855907369624,
+   "social": 14.659923070874006,
+   "video": 11.753444633606957,
+   "influencer": 11.812520208895343,
+   "blogs": 15.838733698980823
+  },
+  "cost low": {
+   "search": 4.8262311448850586,
+   "social": 11.027857581087746,
+   "video": 6.510594943181024,
+   "influencer": 10.150428008412067,
+   "blogs": 6.746116146921714
+  },
+  "cost high": {
+   "search": 34.792786087033335,
+   "social": 17.970714590519616,
+   "video": 17.561727839331407,
+   "influencer": 13.376464627781711,
+   "blogs": 31.11448451681446
+  },
+  "half prior centre": {
+   "search": 0.5599999999999999,
+   "social": 0.5599999999999999,
+   "video": 0.5599999999999999,
+   "influencer": 0.5599999999999999,
+   "blogs": 0.5599999999999999
+  },
+  "half median": {
+   "search": 0.5456813356161991,
+   "social": 1.6770701918637116,
+   "video": 0.4594770123239809,
+   "influencer": 3.0052058062110802,
+   "blogs": 0.3638386434844769
+  },
+  "half low": {
+   "search": 0.19609216340444352,
+   "social": 0.7921213925939199,
+   "video": 0.172827269939154,
+   "influencer": 1.5123607067651736,
+   "blogs": 0.11844037140415947
+  },
+  "half high": {
+   "search": 1.8685237041977156,
+   "social": 4.1479388296125785,
+   "video": 1.3024531064948222,
+   "influencer": 6.743331700525268,
+   "blogs": 1.2123698647297785
+  },
+  "decay prior mean": {
+   "search": 0.25,
+   "social": 0.25,
+   "video": 0.25,
+   "influencer": 0.25,
+   "blogs": 0.25
+  },
+  "decay median": {
+   "search": 0.13174534130475765,
+   "social": 0.27311447565788094,
+   "video": 0.41081475201351514,
+   "influencer": 0.491863643176939,
+   "blogs": 0.7719959049368156
+  },
+  "decay low": {
+   "search": 0.03151252569222658,
+   "social": 0.2110645166382023,
+   "video": 0.3184941698130477,
+   "influencer": 0.44782684416206764,
+   "blogs": 0.6790263424354753
+  },
+  "decay high": {
+   "search": 0.3003816754720328,
+   "social": 0.33309507770931324,
+   "video": 0.49323240995064155,
+   "influencer": 0.5342418621338503,
+   "blogs": 0.8440938816155104
+  },
+  "cost range against prior range": {
+   "search": 0.8257000993111453,
+   "social": 0.19130386303191124,
+   "video": 0.3045035222590014,
+   "influencer": 0.08889039004107642,
+   "blogs": 0.6714473592949006
+  }
+ },
+ "fit building weeks": {
+  "loss": 1.2656227035816243,
+  "wape": 0.037525508601042465,
+  "loss last 52": 1.4334030708311938,
+  "wape last 52": 0.03963823135510942,
+  "explained": 0.8907245345469817,
+  "inside 90": 0.9240196078431373
+ },
+ "test": {
+  "table": {
+   "loss": {
+    "model": 1.5324613576853248,
+    "mean of the last four weeks": 12.943235029901315,
+    "trend and season, no marketing": 11.988301554767641,
+    "straight line on total spend": 8.223475064611451,
+    "model, search interest held at its usual level": 2.4392791569389236
+   },
+   "wape": {
+    "model": 0.0426857621311211,
+    "mean of the last four weeks": 0.1160420046102621,
+    "trend and season, no marketing": 0.10776667750071844,
+    "straight line on total spend": 0.08731017452552065,
+    "model, search interest held at its usual level": 0.05227302176557347
+   },
+   "bias of the total": {
+    "model": -0.0038318195209957606,
+    "mean of the last four weeks": -0.03762486126526077,
+    "trend and season, no marketing": -0.04705122463989131,
+    "straight line on total spend": -0.008979457372489619,
+    "model, search interest held at its usual level": 0.0010285718537172972
+   }
+  },
+  "inside 90": 0.9326923076923077,
+  "gap to training": 0.09905828685413098,
+  "loss by region": [
+   1.4924978057112002,
+   1.5234814913352073,
+   1.9559142425625173,
+   1.157951891132374
+  ],
+  "wape by region": [
+   0.032717266871518214,
+   0.046057618902548766,
+   0.06364824107581024,
+   0.042595711288081685
+  ]
+ },
+ "convergence production fit": {
+  "draws per chain": 4500,
+  "largest R-hat": 1.0010830351308861,
+  "smallest bulk sample size": 2553.878233758646,
+  "smallest tail sample size": 2592.892759773567,
+  "divergent draws": 0,
+  "draws at maximum tree depth": 0,
+  "smallest energy diagnostic": 0.8369530587577941,
+  "largest error of a mean, in posterior standard deviations": 0.021337605618780463,
+  "passed": true
+ },
+ "module check": 3.4235453361119994e-09
+}

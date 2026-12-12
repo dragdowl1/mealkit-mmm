@@ -1,0 +1,411 @@
+{
+ "first numbers": {
+  "spend": 2277391.0,
+  "orders": 447148.0,
+  "sales": 44328584.0,
+  "spend share of sales last 52 weeks": 0.04753996271833554,
+  "order value last 52 weeks": 103.07067593414851
+ },
+ "budget today": {
+  "by region": {
+   "share of sales": {
+    "Ontario": 0.4023800219587529,
+    "Quebec": 0.25261239653037454,
+    "British Columbia": 0.1570828742024253,
+    "Prairies and Atlantic": 0.18792470730844724
+   },
+   "share of spend": {
+    "Ontario": 0.3780247662264789,
+    "Quebec": 0.26031200008364613,
+    "British Columbia": 0.1591176029805906,
+    "Prairies and Atlantic": 0.20254563070928439
+   },
+   "spend per 1000 people and week": {
+    "Ontario": 0.25911132345914956,
+    "Quebec": 0.31567836010143707,
+    "British Columbia": 0.3080600539811066,
+    "Prairies and Atlantic": 0.21700896191187452
+   },
+   "orders per 1000 people and week": {
+    "Ontario": 0.05567486860965122,
+    "Quebec": 0.06549027895181742,
+    "British Columbia": 0.05925438596491228,
+    "Prairies and Atlantic": 0.04097834204630321
+   }
+  },
+  "last click": {
+   "spend": {
+    "search": 245610.0,
+    "social": 168133.0,
+    "video": 63172.0,
+    "influencer": 36953.0,
+    "blogs": 59978.0
+   },
+   "last-click orders": {
+    "search": 18494.0,
+    "social": 9549.0,
+    "video": 908.0,
+    "influencer": 1256.0,
+    "blogs": 3951.0
+   },
+   "share of spend": {
+    "search": 0.4280068171600046,
+    "social": 0.292993242089341,
+    "video": 0.11008528420517003,
+    "influencer": 0.06439532557515432,
+    "blogs": 0.10451933097033002
+   },
+   "share of last-click orders": {
+    "search": 0.5414251419872358,
+    "social": 0.27955383804672407,
+    "video": 0.02658235259675625,
+    "influencer": 0.036770302710931554,
+    "blogs": 0.11566836465835237
+   },
+   "spend per last-click order": {
+    "search": 13.28052341299881,
+    "social": 17.60739344433972,
+    "video": 69.57268722466961,
+    "influencer": 29.421178343949045,
+    "blogs": 15.180460642875222
+   }
+  }
+ },
+ "target choice": {
+  "orders": 0.4546105597164064,
+  "sales": 0.48649830673799077,
+  "order_value": 0.04271520535293527,
+  "sessions": 0.6503910643794346,
+  "new_customers": 0.6026166984134579
+ },
+ "spend and orders correlation": {
+  "search": {
+   "same week": 0.32894351583539494,
+   "week and three before": 0.31097627757143825
+  },
+  "social": {
+   "same week": 0.2687335428604334,
+   "week and three before": 0.10155420491305735
+  },
+  "video": {
+   "same week": 0.09918325531819944,
+   "week and three before": 0.06749531628662363
+  },
+  "influencer": {
+   "same week": 0.27528067651100663,
+   "week and three before": 0.2997573991054931
+  },
+  "blogs": {
+   "same week": 0.319120492822453,
+   "week and three before": 0.3920942334252411
+  }
+ },
+ "spend correlation between regions": {
+  "search": 0.06353618259546878,
+  "social": 0.059720992977345067,
+  "video": 0.01126820300105943,
+  "influencer": 0.022337495069399055,
+  "blogs": 0.07770522933007366
+ },
+ "leak check": {
+  "search": {
+   "spend": 0.7700873184204671,
+   "impressions": 0.7503003146241857,
+   "clicks": 0.7411126528504144
+  },
+  "social": {
+   "spend": 0.9124602856495163,
+   "impressions": 0.9177612572649857,
+   "clicks": 0.9102628126812798
+  },
+  "video": {
+   "spend": 0.8966998960891635,
+   "impressions": 0.8984245435433361,
+   "clicks": 0.8986916000952517
+  },
+  "influencer": {
+   "spend": 0.8352784873129567,
+   "impressions": 0.8375570668015548,
+   "clicks": 0.8379510660497671
+  },
+  "blogs": {
+   "spend": 0.5691025173808087,
+   "impressions": 0.5674283020272144,
+   "clicks": 0.5640124359676033
+  }
+ },
+ "price of exposure by quarter": {
+  "search": {
+   "1": 95.72856506018128,
+   "2": 96.6491001292632,
+   "3": 95.91800594210797,
+   "4": 95.69079801675015
+  },
+  "social": {
+   "1": 10.917024638436923,
+   "2": 11.007590467553891,
+   "3": 10.990937744324688,
+   "4": 12.588958398945875
+  },
+  "video": {
+   "1": 8.762728800302385,
+   "2": 8.978687716372912,
+   "3": 9.012149965093931,
+   "4": 10.021734127114598
+  },
+  "influencer": {
+   "1": 22.210799340432633,
+   "2": 22.331575413325606,
+   "3": 22.461563100576555,
+   "4": 22.35459957031615
+  },
+  "blogs": {
+   "1": 28.155048656440865,
+   "2": 27.657571093305304,
+   "3": 27.715136607325046,
+   "4": 28.08169537453053
+  }
+ },
+ "spend collinearity": {
+  "largest correlation": 0.3336812431286811,
+  "largest factor": 1.2253513365677826
+ },
+ "decomposition": {
+  "Ontario": {
+   "trend strength": 0.03125010135027573,
+   "season strength": 0.5019959938308951,
+   "ADF p, orders": 4.485928211756172e-08,
+   "KPSS p, orders": 0.09012541119713895,
+   "ADF p, remainder": 1.5825167653514506e-05,
+   "KPSS p, remainder": 0.1
+  },
+  "Quebec": {
+   "trend strength": 0.006264396216138168,
+   "season strength": 0.579215493308858,
+   "ADF p, orders": 4.764487529506318e-06,
+   "KPSS p, orders": 0.1,
+   "ADF p, remainder": 1.9323037588111846e-15,
+   "KPSS p, remainder": 0.1
+  },
+  "British Columbia": {
+   "trend strength": 0.0914723226813865,
+   "season strength": 0.46716679215666135,
+   "ADF p, orders": 1.0498358457009076e-10,
+   "KPSS p, orders": 0.08829952562863158,
+   "ADF p, remainder": 3.2878650409128106e-13,
+   "KPSS p, remainder": 0.1
+  },
+  "Prairies and Atlantic": {
+   "trend strength": 0.2985555038097115,
+   "season strength": 0.5643785229375666,
+   "ADF p, orders": 5.400067936447177e-05,
+   "KPSS p, orders": 0.01,
+   "ADF p, remainder": 0.014991977891176823,
+   "KPSS p, remainder": 0.1
+  }
+ },
+ "fourier aic": {
+  "0": -832.6319722834758,
+  "1": -1049.5184236995765,
+  "2": -1114.0836773943931,
+  "3": -1134.136094343784,
+  "4": -1140.2503034554254,
+  "5": -1127.7177198743436
+ },
+ "season of spend against orders": 0.6567747207206643,
+ "lag profile": [
+  0.6269925238133889,
+  0.22208207214735878,
+  0.02018102053297528,
+  0.07206184128229297,
+  0.058682542223984085
+ ],
+ "curvature": {
+  "search": {
+   "AIC straight": -1142.4477926287452,
+   "AIC curved": -1141.0538837480156,
+   "t of the squared term": -0.7772046486654953
+  },
+  "social": {
+   "AIC straight": -1266.5454958576847,
+   "AIC curved": -1266.5856027836726,
+   "t of the squared term": -1.4265518733025386
+  },
+  "video": {
+   "AIC straight": -1198.8425876597219,
+   "AIC curved": -1196.8746746405757,
+   "t of the squared term": -0.17879400369008738
+  },
+  "influencer": {
+   "AIC straight": -1301.112454896972,
+   "AIC curved": -1299.841855795582,
+   "t of the squared term": 0.8526411994797062
+  },
+  "blogs": {
+   "AIC straight": -1140.0128385915862,
+   "AIC curved": -1138.4962106413825,
+   "t of the squared term": -0.6940496499804438
+  }
+ },
+ "control screen": {
+  "correlation with leftover": {
+   "promo_discount": 0.4078901493784263,
+   "relative_price": -0.0899438031947321,
+   "price_index": -0.02838576644984264,
+   "competitor_promo_index": -0.22630845385263643,
+   "log_search_index": 0.21152903289368563,
+   "holiday_days": -0.15274309062517247,
+   "school_break": -0.13572208910971517,
+   "temperature": -0.03656923979033775,
+   "temperature_anomaly": -0.16624611472431125,
+   "precipitation": 0.2136560156523374,
+   "precipitation_anomaly": 0.24102640733552363,
+   "snowfall": 0.0675998137261624,
+   "log_food_cpi": 0.0016335838319297379,
+   "usd_cad": -0.04156410026530851,
+   "log_oil": -0.0016695995550255324,
+   "policy_rate": 0.024181627436383718,
+   "unemployment_rate": -0.0253729981921209,
+   "event_severe_weather": -0.03636512991175457,
+   "event_wildfire_smoke": -0.035047108135058444,
+   "event_grocery_boycott": 0.050356095776318846,
+   "event_sales_tax_holiday": -0.08983247574274461
+  },
+  "p value": {
+   "promo_discount": 6.724474707767801e-34,
+   "relative_price": 0.010339769145506753,
+   "price_index": 0.41921347213245164,
+   "competitor_promo_index": 6.860105183046291e-11,
+   "log_search_index": 1.1477627232516109e-09,
+   "holiday_days": 1.2340797543667818e-05,
+   "school_break": 0.00010467541258142784,
+   "temperature": 0.29796570000602995,
+   "temperature_anomaly": 1.9057436526894547e-06,
+   "precipitation": 7.746771249324638e-10,
+   "precipitation_anomaly": 3.3910587886954537e-12,
+   "snowfall": 0.05416262719962307,
+   "log_food_cpi": 0.9629290338050427,
+   "usd_cad": 0.2367769440067853,
+   "log_oil": 0.962112334755234,
+   "policy_rate": 0.4913838778145401,
+   "unemployment_rate": 0.47028120698797526,
+   "event_severe_weather": 0.3006723216048519,
+   "event_wildfire_smoke": 0.3185428282085668,
+   "event_grocery_boycott": 0.15167875213950105,
+   "event_sales_tax_holiday": 0.010435101177118678
+  },
+  "correlation with trend": {
+   "promo_discount": -0.03946955884164424,
+   "relative_price": -0.160177411267948,
+   "price_index": 0.9462060106951642,
+   "competitor_promo_index": 0.09721720118230733,
+   "log_search_index": 0.23854709337386923,
+   "holiday_days": 0.0032482634693224766,
+   "school_break": 0.025424182259923708,
+   "temperature": -0.11747381930278226,
+   "temperature_anomaly": -0.05314002982936099,
+   "precipitation": 0.013023312337165593,
+   "precipitation_anomaly": 0.0008131316108978476,
+   "snowfall": 0.03507155768264702,
+   "log_food_cpi": 0.9725035507616209,
+   "usd_cad": 0.612267684947619,
+   "log_oil": -0.32267392535744643,
+   "policy_rate": -0.5990574317440845,
+   "unemployment_rate": 0.920954535178527,
+   "event_severe_weather": -0.06145872942981886,
+   "event_wildfire_smoke": -0.11626383561855705,
+   "event_grocery_boycott": -0.01355883157219401,
+   "event_sales_tax_holiday": 0.11026596918485787
+  },
+  "factor": {
+   "promo_discount": 1.1960924594513784,
+   "relative_price": 911.7465363966367,
+   "price_index": 8273.104516620579,
+   "competitor_promo_index": 1.075945331365513,
+   "log_search_index": 2.701673551625928,
+   "holiday_days": 1.2970933641877385,
+   "school_break": 1.4446106815018858,
+   "temperature": 3.415464316600796,
+   "temperature_anomaly": 1.189612095167744,
+   "precipitation": 5.306033932979905,
+   "precipitation_anomaly": 5.844111237470619,
+   "snowfall": 1.6124517331539705,
+   "log_food_cpi": 8880.151191153813,
+   "usd_cad": 3.008028850035271,
+   "log_oil": 2.0656072429110353,
+   "policy_rate": 8.1550886964073,
+   "unemployment_rate": 19.71235430286693,
+   "event_severe_weather": 1.1481971762127317,
+   "event_wildfire_smoke": 1.1267433326356788,
+   "event_grocery_boycott": 1.096707461555359,
+   "event_sales_tax_holiday": 2.264574624590306
+  }
+ },
+ "controls dropped for trend": [
+  "price_index",
+  "log_food_cpi",
+  "unemployment_rate"
+ ],
+ "controls dropped for pairs": [
+  "precipitation (pair with precipitation_anomaly, r = 0.89)"
+ ],
+ "controls selected": [
+  "promo_discount",
+  "precipitation_anomaly",
+  "competitor_promo_index",
+  "log_search_index",
+  "temperature_anomaly",
+  "holiday_days",
+  "school_break",
+  "usd_cad",
+  "temperature"
+ ],
+ "controls not selected": [
+  "relative_price",
+  "snowfall",
+  "log_oil",
+  "policy_rate",
+  "event_severe_weather",
+  "event_wildfire_smoke",
+  "event_grocery_boycott",
+  "event_sales_tax_holiday"
+ ],
+ "stepwise r squared": 0.44590545726107633,
+ "sizes": {
+  "population": {
+   "Ontario": 16100000.0,
+   "Quebec": 9100000.0,
+   "British Columbia": 5700000.0,
+   "Prairies and Atlantic": 10300000.0
+  },
+  "orders": {
+   "Ontario": 887.2598039215686,
+   "Quebec": 588.3578431372549,
+   "British Columbia": 319.12745098039215,
+   "Prairies and Atlantic": 397.15686274509807
+  },
+  "spend": {
+   "Ontario": 4353.181372549019,
+   "Quebec": 2711.676470588235,
+   "British Columbia": 1800.4558823529412,
+   "Prairies and Atlantic": 2298.3676470588234
+  },
+  "orders per 1000 people": {
+   "Ontario": 0.05510930459140178,
+   "Quebec": 0.06465470803706098,
+   "British Columbia": 0.055987272101823186,
+   "Prairies and Atlantic": 0.03855891871311632
+  },
+  "spend per 1000 people": {
+   "Ontario": 0.2703839361831689,
+   "Quebec": 0.2979864253393665,
+   "British Columbia": 0.31586945304437564,
+   "Prairies and Atlantic": 0.22314249000571101
+  }
+ },
+ "split": {
+  "weeks": 230,
+  "test weeks": 26,
+  "first test week": "2026-06-01"
+ }
+}

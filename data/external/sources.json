@@ -1,0 +1,9 @@
+{
+ "weather_daily.csv": "Open-Meteo historical weather API, https://open-meteo.com/en/docs/historical-weather-api, daily mean temperature, precipitation and snowfall for Toronto, Montreal, Vancouver, Calgary, Winnipeg and Halifax",
+ "exchange_rates_daily.csv": "Bank of Canada Valet API, https://www.bankofcanada.ca/valet/docs, series FXUSDCAD and FXEURCAD",
+ "policy_rate_daily.csv": "Bank of Canada Valet API, series V39079, target for the overnight rate",
+ "oil_wti_daily.csv": "FRED, Federal Reserve Bank of St. Louis, series DCOILWTICO, crude oil West Texas Intermediate in US dollars per barrel",
+ "unemployment_monthly.csv": "FRED, series LRUNTTTTCAM156S, unemployment rate of Canada, monthly, seasonally adjusted",
+ "food_cpi_monthly.csv": "Statistics Canada, table 18-10-0004-01, vector v41690974, consumer price index of food, Canada, 2002=100, through the web data service https://www.statcan.gc.ca/en/developers/wds",
+ "window": "2022-05-02 to 2026-11-29"
+}

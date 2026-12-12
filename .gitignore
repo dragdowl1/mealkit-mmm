@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# caches and logs written while the notebooks run
+results/cache_*.json
+dev/logs/
+
+# exports written by the notebooks that are not part of the codebase
+results/dashboard_data.json
+docs/*.png
+
+# editors and operating systems
+.vscode/
+.idea/
+.DS_Store

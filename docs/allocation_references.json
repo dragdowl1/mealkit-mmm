@@ -1,0 +1,68 @@
+{
+ "note": "Published guidance on how to split a marketing budget with a marketing mix model, read on the cited pages on 2026-12-09. Kind is primary for library documentation and papers, secondary for a paper described through another text, and rule of thumb for vendor notes.",
+ "references": [
+  {
+   "source": "Meridian (Google), Budget optimization scenarios",
+   "topic": "rule and limits",
+   "says": "Three scenarios. Fixed budget, the default: the best split of a given total across channels. Flexible budget with a target return on the whole spend. Flexible budget with a target marginal return per channel: every channel is funded until its next euro returns the target. Default limits per channel: 70% to 130% of its historical spend for a fixed budget, 0% to 200% for a flexible one.",
+   "kind": "primary",
+   "url": "https://developers.google.com/meridian/docs/user-guide/budget-optimization-scenarios"
+  },
+  {
+   "source": "Meridian (Google), Optimization for media channels without reach and frequency data",
+   "topic": "objective and timing",
+   "says": "The objective is the posterior mean of the expected outcome, averaged over the posterior draws. The search runs over all budget vectors that add up to the total. Each channel keeps its flighting pattern, the split of its spend over time. Limits per channel are there to prevent unreasonable outcomes such as putting all spend into one channel.",
+   "kind": "primary",
+   "url": "https://developers.google.com/meridian/docs/post-modeling/optimization-without-reach-frequency"
+  },
+  {
+   "source": "Robyn (Meta), robyn_allocator",
+   "topic": "rule and limits",
+   "says": "Returns a new split of media spend that maximises the total media response. Scenario max_response keeps the total, scenario target_efficiency looks for the spend that meets a target return or cost per conversion. Lower and upper bounds per channel are set against historical spend, and very high upper bounds are advised against when the new level is far above the historical one. A multiplier of 3 on the bounds shows the optimum for a larger range, the optimisation potential.",
+   "kind": "primary",
+   "url": "https://rdrr.io/cran/Robyn/man/robyn_allocator.html"
+  },
+  {
+   "source": "PyMC-Marketing, Budget allocation",
+   "topic": "rule and uncertainty",
+   "says": "A gradient-based optimiser (SLSQP) maximises the total contribution of all channels under a total budget and limits per channel. The optimised split is compared with the historical split through the distributions of their outcomes, and the page notes that a higher mean can come with a wider distribution. Scenarios with a smaller and a larger total show that a bigger budget returns less per unit. A second use case turns the question round: the least budget that still reaches a target response. The observed data do not show what happens beyond the observed spend.",
+   "kind": "primary",
+   "url": "https://www.pymc-marketing.io/en/stable/notebooks/mmm/mmm_budget_allocation_example.html"
+  },
+  {
+   "source": "PyMC-Marketing, Allocation assessment",
+   "topic": "uncertainty",
+   "says": "An optimised split can have a higher mean and a wider distribution than the starting split. Risk-aware objectives are offered next to the mean: a mean tightness score and a value at risk.",
+   "kind": "primary",
+   "url": "https://www.pymc-marketing.io/en/stable/notebooks/mmm/mmm_allocation_assessment.html"
+  },
+  {
+   "source": "Recast, Average vs marginal ROI in MMM",
+   "topic": "average against marginal",
+   "says": "Average return is total return over total spend. Marginal return is what the next unit of spend brings, the slope of the response curve at the current spend. A channel can have a higher average and a lower marginal return when it is saturated. Budget goes to the channels with the highest marginal return until the marginal returns are level.",
+   "kind": "rule of thumb",
+   "url": "https://getrecast.com/average-vs-marginal-roi-in-mmm-when-to-use-each-and-why-both-matter-for-your-budget/"
+  },
+  {
+   "source": "Mantrala, Sinha and Zoltners (1992), Journal of Marketing Research 29(2), 162",
+   "topic": "proportional rules",
+   "says": "Compares an allocator that optimises against naive rules that give every unit a fixed proportion of the budget, over several shapes of the response function. Read through the description in a textbook chapter on resource allocation models, not in the paper itself.",
+   "kind": "secondary",
+   "url": "https://mike-marketing-research.share.connect.posit.cloud/26-analytical-models.html"
+  },
+  {
+   "source": "Mesak, Bari and Lian (2015), European Journal of Operational Research 246(3), 916-926",
+   "topic": "timing",
+   "says": "States as the theoretical result of the literature that an even spend over time is superior under a concave response function, and that empirical work has found pulsing to be better all the same.",
+   "kind": "primary",
+   "url": "https://ideas.repec.org/a/eee/ejores/v246y2015i3p916-926.html"
+  },
+  {
+   "source": "Naik, Mantrala and Sawyer (1998), Marketing Science 17(3), 214-235",
+   "topic": "timing",
+   "says": "When the quality of advertising wears out with exposure, pulsing is superior to continuous advertising even when the response function is concave.",
+   "kind": "primary",
+   "url": "https://ideas.repec.org/a/inm/ormksc/v17y1998i3p214-235.html"
+  }
+ ]
+}

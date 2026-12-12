@@ -1,0 +1,1334 @@
+{
+ "baselines": {
+  "train loss": {
+   "mean of the last four weeks": 14.947916658331465,
+   "trend and season, no marketing": 7.26427909113363,
+   "straight line on total spend": 7.718556725899436
+  },
+  "val loss": {
+   "mean of the last four weeks": 13.01932909324195,
+   "trend and season, no marketing": 9.064791634659404,
+   "straight line on total spend": 10.147428347361563
+  },
+  "train wape": {
+   "mean of the last four weeks": 0.1322212972206045,
+   "trend and season, no marketing": 0.09118397158169274,
+   "straight line on total spend": 0.09403127374895436
+  },
+  "val wape": {
+   "mean of the last four weeks": 0.12813777254974817,
+   "trend and season, no marketing": 0.10270448936234375,
+   "straight line on total spend": 0.10597379659646339
+  }
+ },
+ "round 1 published form": {
+  "rows": {
+   "val loss": {
+    "current form": 4.647437235758722
+   },
+   "change": {
+    "current form": 0.0
+   },
+   "noise": {
+    "current form": 0.0
+   },
+   "val wape": {
+    "current form": 0.0717480794308745
+   },
+   "train loss": {
+    "current form": 3.714708788444671
+   },
+   "train wape": {
+    "current form": 0.060277167141169416
+   },
+   "loss gap": {
+    "current form": 0.9327284473140511
+   },
+   "wape gap": {
+    "current form": 0.01147091228970508
+   },
+   "gate": {
+    "current form": true
+   }
+  },
+  "verdicts": {}
+ },
+ "prior predictive": {
+  "inside 90 percent band": 0.9607843137254902
+ },
+ "round 2 scaling": {
+  "rows": {
+   "val loss": {
+    "current form": 4.63722272319352,
+    "size by mean orders": 4.648813296787859,
+    "no scaling": 4.687849967110096,
+    "no sharing of the curve (round 1)": 4.647437235758722
+   },
+   "change": {
+    "current form": 0.0,
+    "size by mean orders": 0.01159057359433957,
+    "no scaling": 0.050627243916576914,
+    "no sharing of the curve (round 1)": 0.010214512565202893
+   },
+   "noise": {
+    "current form": 0.0,
+    "size by mean orders": 0.02226440545754262,
+    "no scaling": 0.02292660630385593,
+    "no sharing of the curve (round 1)": 0.05650652891533655
+   },
+   "val wape": {
+    "current form": 0.07180353577391226,
+    "size by mean orders": 0.07201681976364196,
+    "no scaling": 0.07216838736428677,
+    "no sharing of the curve (round 1)": 0.0717480794308745
+   },
+   "train loss": {
+    "current form": 3.7103974933935824,
+    "size by mean orders": 3.7027523768410204,
+    "no scaling": 3.7197039706900297,
+    "no sharing of the curve (round 1)": 3.714708788444671
+   },
+   "train wape": {
+    "current form": 0.060188330672730425,
+    "size by mean orders": 0.06018538369299007,
+    "no scaling": 0.060438820445588085,
+    "no sharing of the curve (round 1)": 0.060277167141169416
+   },
+   "loss gap": {
+    "current form": 0.9268252297999373,
+    "size by mean orders": 0.9460609199468384,
+    "no scaling": 0.9681459964200663,
+    "no sharing of the curve (round 1)": 0.9327284473140511
+   },
+   "wape gap": {
+    "current form": 0.01161520510118183,
+    "size by mean orders": 0.011831436070651895,
+    "no scaling": 0.011729566918698683,
+    "no sharing of the curve (round 1)": 0.01147091228970508
+   },
+   "gate": {
+    "current form": true,
+    "size by mean orders": true,
+    "no scaling": true,
+    "no sharing of the curve (round 1)": true
+   }
+  },
+  "verdicts": {
+   "size by mean orders": false,
+   "no scaling": false,
+   "no sharing of the curve (round 1)": false
+  }
+ },
+ "round 3 control promo_discount": {
+  "rows": {
+   "val loss": {
+    "current form": 4.63722272319352,
+    "add promo_discount": 3.4320572046955204
+   },
+   "change": {
+    "current form": 0.0,
+    "add promo_discount": -1.2051655184979988
+   },
+   "noise": {
+    "current form": 0.0,
+    "add promo_discount": 0.5991419417825573
+   },
+   "val wape": {
+    "current form": 0.07180353577391226,
+    "add promo_discount": 0.061400084021617805
+   },
+   "train loss": {
+    "current form": 3.7103974933935824,
+    "add promo_discount": 2.4596148722770566
+   },
+   "train wape": {
+    "current form": 0.060188330672730425,
+    "add promo_discount": 0.04983684573991865
+   },
+   "loss gap": {
+    "current form": 0.9268252297999373,
+    "add promo_discount": 0.9724423324184639
+   },
+   "wape gap": {
+    "current form": 0.01161520510118183,
+    "add promo_discount": 0.011563238281699154
+   },
+   "gate": {
+    "current form": true,
+    "add promo_discount": true
+   }
+  },
+  "verdicts": {
+   "add promo_discount": true
+  }
+ },
+ "round 3 control precipitation_anomaly": {
+  "rows": {
+   "val loss": {
+    "current form": 3.4320572046955204,
+    "add precipitation_anomaly": 3.2825363995697856
+   },
+   "change": {
+    "current form": 0.0,
+    "add precipitation_anomaly": -0.14952080512573507
+   },
+   "noise": {
+    "current form": 0.0,
+    "add precipitation_anomaly": 0.2016862306331712
+   },
+   "val wape": {
+    "current form": 0.061400084021617805,
+    "add precipitation_anomaly": 0.060812514284713896
+   },
+   "train loss": {
+    "current form": 2.4596148722770566,
+    "add precipitation_anomaly": 2.306891118600875
+   },
+   "train wape": {
+    "current form": 0.04983684573991865,
+    "add precipitation_anomaly": 0.049561560490473916
+   },
+   "loss gap": {
+    "current form": 0.9724423324184639,
+    "add precipitation_anomaly": 0.9756452809689105
+   },
+   "wape gap": {
+    "current form": 0.011563238281699154,
+    "add precipitation_anomaly": 0.01125095379423998
+   },
+   "gate": {
+    "current form": true,
+    "add precipitation_anomaly": true
+   }
+  },
+  "verdicts": {
+   "add precipitation_anomaly": false
+  }
+ },
+ "round 3 control competitor_promo_index": {
+  "rows": {
+   "val loss": {
+    "current form": 3.4320572046955204,
+    "add competitor_promo_index": 3.0247683233465206
+   },
+   "change": {
+    "current form": 0.0,
+    "add competitor_promo_index": -0.40728888134899977
+   },
+   "noise": {
+    "current form": 0.0,
+    "add competitor_promo_index": 0.07177282880452551
+   },
+   "val wape": {
+    "current form": 0.061400084021617805,
+    "add competitor_promo_index": 0.05712795170742162
+   },
+   "train loss": {
+    "current form": 2.4596148722770566,
+    "add competitor_promo_index": 2.3641933954647656
+   },
+   "train wape": {
+    "current form": 0.04983684573991865,
+    "add competitor_promo_index": 0.048949845148927494
+   },
+   "loss gap": {
+    "current form": 0.9724423324184639,
+    "add competitor_promo_index": 0.660574927881755
+   },
+   "wape gap": {
+    "current form": 0.011563238281699154,
+    "add competitor_promo_index": 0.008178106558494123
+   },
+   "gate": {
+    "current form": true,
+    "add competitor_promo_index": true
+   }
+  },
+  "verdicts": {
+   "add competitor_promo_index": true
+  }
+ },
+ "round 3 control log_search_index": {
+  "rows": {
+   "val loss": {
+    "current form": 3.0247683233465206,
+    "add log_search_index": 2.556468324561117
+   },
+   "change": {
+    "current form": 0.0,
+    "add log_search_index": -0.4682999987854039
+   },
+   "noise": {
+    "current form": 0.0,
+    "add log_search_index": 0.24715987978801687
+   },
+   "val wape": {
+    "current form": 0.05712795170742162,
+    "add log_search_index": 0.05349112631234367
+   },
+   "train loss": {
+    "current form": 2.3641933954647656,
+    "add log_search_index": 1.8956333811802364
+   },
+   "train wape": {
+    "current form": 0.048949845148927494,
+    "add log_search_index": 0.044627260821870796
+   },
+   "loss gap": {
+    "current form": 0.660574927881755,
+    "add log_search_index": 0.6608349433808804
+   },
+   "wape gap": {
+    "current form": 0.008178106558494123,
+    "add log_search_index": 0.008863865490472876
+   },
+   "gate": {
+    "current form": true,
+    "add log_search_index": true
+   }
+  },
+  "verdicts": {
+   "add log_search_index": true
+  }
+ },
+ "round 3 control temperature_anomaly": {
+  "rows": {
+   "val loss": {
+    "current form": 2.556468324561117,
+    "add temperature_anomaly": 2.569086534625163
+   },
+   "change": {
+    "current form": 0.0,
+    "add temperature_anomaly": 0.012618210064045787
+   },
+   "noise": {
+    "current form": 0.0,
+    "add temperature_anomaly": 0.011188473074857647
+   },
+   "val wape": {
+    "current form": 0.05349112631234367,
+    "add temperature_anomaly": 0.053652814601918807
+   },
+   "train loss": {
+    "current form": 1.8956333811802364,
+    "add temperature_anomaly": 1.8916379550133113
+   },
+   "train wape": {
+    "current form": 0.044627260821870796,
+    "add temperature_anomaly": 0.0445277715212775
+   },
+   "loss gap": {
+    "current form": 0.6608349433808804,
+    "add temperature_anomaly": 0.6774485796118515
+   },
+   "wape gap": {
+    "current form": 0.008863865490472876,
+    "add temperature_anomaly": 0.009125043080641305
+   },
+   "gate": {
+    "current form": true,
+    "add temperature_anomaly": true
+   }
+  },
+  "verdicts": {
+   "add temperature_anomaly": false
+  }
+ },
+ "round 3 control holiday_days": {
+  "rows": {
+   "val loss": {
+    "current form": 2.556468324561117,
+    "add holiday_days": 2.1740000220779923
+   },
+   "change": {
+    "current form": 0.0,
+    "add holiday_days": -0.3824683024831245
+   },
+   "noise": {
+    "current form": 0.0,
+    "add holiday_days": 0.3447500474447989
+   },
+   "val wape": {
+    "current form": 0.05349112631234367,
+    "add holiday_days": 0.04876664094792245
+   },
+   "train loss": {
+    "current form": 1.8956333811802364,
+    "add holiday_days": 1.6644664497952546
+   },
+   "train wape": {
+    "current form": 0.044627260821870796,
+    "add holiday_days": 0.041423106391454086
+   },
+   "loss gap": {
+    "current form": 0.6608349433808804,
+    "add holiday_days": 0.5095335722827377
+   },
+   "wape gap": {
+    "current form": 0.008863865490472876,
+    "add holiday_days": 0.007343534556468363
+   },
+   "gate": {
+    "current form": true,
+    "add holiday_days": true
+   }
+  },
+  "verdicts": {
+   "add holiday_days": true
+  }
+ },
+ "round 3 control school_break": {
+  "rows": {
+   "val loss": {
+    "current form": 2.1740000220779923,
+    "add school_break": 1.9440708705776817
+   },
+   "change": {
+    "current form": 0.0,
+    "add school_break": -0.22992915150031068
+   },
+   "noise": {
+    "current form": 0.0,
+    "add school_break": 0.11676626281372822
+   },
+   "val wape": {
+    "current form": 0.04876664094792245,
+    "add school_break": 0.0464569999240472
+   },
+   "train loss": {
+    "current form": 1.6644664497952546,
+    "add school_break": 1.499733846614849
+   },
+   "train wape": {
+    "current form": 0.041423106391454086,
+    "add school_break": 0.03950965933451979
+   },
+   "loss gap": {
+    "current form": 0.5095335722827377,
+    "add school_break": 0.4443370239628326
+   },
+   "wape gap": {
+    "current form": 0.007343534556468363,
+    "add school_break": 0.006947340589527409
+   },
+   "gate": {
+    "current form": true,
+    "add school_break": true
+   }
+  },
+  "verdicts": {
+   "add school_break": true
+  }
+ },
+ "round 3 control usd_cad": {
+  "rows": {
+   "val loss": {
+    "current form": 1.9440708705776817,
+    "add usd_cad": 1.9641522848737796
+   },
+   "change": {
+    "current form": 0.0,
+    "add usd_cad": 0.020081414296098
+   },
+   "noise": {
+    "current form": 0.0,
+    "add usd_cad": 0.01912978339033563
+   },
+   "val wape": {
+    "current form": 0.0464569999240472,
+    "add usd_cad": 0.04676340623329325
+   },
+   "train loss": {
+    "current form": 1.499733846614849,
+    "add usd_cad": 1.4939475104613815
+   },
+   "train wape": {
+    "current form": 0.03950965933451979,
+    "add usd_cad": 0.03943968476627101
+   },
+   "loss gap": {
+    "current form": 0.4443370239628326,
+    "add usd_cad": 0.47020477441239805
+   },
+   "wape gap": {
+    "current form": 0.006947340589527409,
+    "add usd_cad": 0.007323721467022246
+   },
+   "gate": {
+    "current form": true,
+    "add usd_cad": true
+   }
+  },
+  "verdicts": {
+   "add usd_cad": false
+  }
+ },
+ "round 3 control temperature": {
+  "rows": {
+   "val loss": {
+    "current form": 1.9440708705776817,
+    "add temperature": 1.9657023038208155
+   },
+   "change": {
+    "current form": 0.0,
+    "add temperature": 0.021631433243133658
+   },
+   "noise": {
+    "current form": 0.0,
+    "add temperature": 0.013969238039339417
+   },
+   "val wape": {
+    "current form": 0.0464569999240472,
+    "add temperature": 0.046828774770364054
+   },
+   "train loss": {
+    "current form": 1.499733846614849,
+    "add temperature": 1.4918983138146351
+   },
+   "train wape": {
+    "current form": 0.03950965933451979,
+    "add temperature": 0.03931900529813347
+   },
+   "loss gap": {
+    "current form": 0.4443370239628326,
+    "add temperature": 0.47380399000618034
+   },
+   "wape gap": {
+    "current form": 0.006947340589527409,
+    "add temperature": 0.0075097694722305805
+   },
+   "gate": {
+    "current form": true,
+    "add temperature": true
+   }
+  },
+  "verdicts": {
+   "add temperature": false
+  }
+ },
+ "controls kept": [
+  "promo_discount",
+  "competitor_promo_index",
+  "log_search_index",
+  "holiday_days",
+  "school_break"
+ ],
+ "round 4 no yearly cycle": {
+  "rows": {
+   "val loss": {
+    "current form": 1.9440708705776817,
+    "no yearly cycle": 2.295297279551143
+   },
+   "change": {
+    "current form": 0.0,
+    "no yearly cycle": 0.35122640897346136
+   },
+   "noise": {
+    "current form": 0.0,
+    "no yearly cycle": 0.10903804956186348
+   },
+   "val wape": {
+    "current form": 0.0464569999240472,
+    "no yearly cycle": 0.05154027197580488
+   },
+   "train loss": {
+    "current form": 1.499733846614849,
+    "no yearly cycle": 1.6518850432742171
+   },
+   "train wape": {
+    "current form": 0.03950965933451979,
+    "no yearly cycle": 0.04238475546296985
+   },
+   "loss gap": {
+    "current form": 0.4443370239628326,
+    "no yearly cycle": 0.6434122362769257
+   },
+   "wape gap": {
+    "current form": 0.006947340589527409,
+    "no yearly cycle": 0.009155516512835027
+   },
+   "gate": {
+    "current form": true,
+    "no yearly cycle": true
+   }
+  },
+  "verdicts": {
+   "no yearly cycle": false
+  }
+ },
+ "round 4 one trend knot": {
+  "rows": {
+   "val loss": {
+    "current form": 1.9440708705776817,
+    "one trend knot": 2.8757155779235433
+   },
+   "change": {
+    "current form": 0.0,
+    "one trend knot": 0.9316447073458615
+   },
+   "noise": {
+    "current form": 0.0,
+    "one trend knot": 0.3330842691083087
+   },
+   "val wape": {
+    "current form": 0.0464569999240472,
+    "one trend knot": 0.05490886699855361
+   },
+   "train loss": {
+    "current form": 1.499733846614849,
+    "one trend knot": 1.833201638038509
+   },
+   "train wape": {
+    "current form": 0.03950965933451979,
+    "one trend knot": 0.044653413768076425
+   },
+   "loss gap": {
+    "current form": 0.4443370239628326,
+    "one trend knot": 1.0425139398850343
+   },
+   "wape gap": {
+    "current form": 0.006947340589527409,
+    "one trend knot": 0.010255453230477184
+   },
+   "gate": {
+    "current form": true,
+    "one trend knot": false
+   }
+  },
+  "verdicts": {
+   "one trend knot": false
+  }
+ },
+ "round 4 two trend knots": {
+  "rows": {
+   "val loss": {
+    "current form": 1.9440708705776817,
+    "two trend knots": 1.886327837895997
+   },
+   "change": {
+    "current form": 0.0,
+    "two trend knots": -0.057743032681685014
+   },
+   "noise": {
+    "current form": 0.0,
+    "two trend knots": 0.04814952697510289
+   },
+   "val wape": {
+    "current form": 0.0464569999240472,
+    "two trend knots": 0.045490885565921936
+   },
+   "train loss": {
+    "current form": 1.499733846614849,
+    "two trend knots": 1.513104708748304
+   },
+   "train wape": {
+    "current form": 0.03950965933451979,
+    "two trend knots": 0.03960190077576523
+   },
+   "loss gap": {
+    "current form": 0.4443370239628326,
+    "two trend knots": 0.37322312914769284
+   },
+   "wape gap": {
+    "current form": 0.006947340589527409,
+    "two trend knots": 0.005888984790156704
+   },
+   "gate": {
+    "current form": true,
+    "two trend knots": true
+   }
+  },
+  "verdicts": {
+   "two trend knots": true
+  }
+ },
+ "round 4 one shared carry-over": {
+  "rows": {
+   "val loss": {
+    "current form": 1.886327837895997,
+    "one shared carry-over": 2.0018057221067638
+   },
+   "change": {
+    "current form": 0.0,
+    "one shared carry-over": 0.11547788421076699
+   },
+   "noise": {
+    "current form": 0.0,
+    "one shared carry-over": 0.07625064266037176
+   },
+   "val wape": {
+    "current form": 0.045490885565921936,
+    "one shared carry-over": 0.047362185842758274
+   },
+   "train loss": {
+    "current form": 1.513104708748304,
+    "one shared carry-over": 1.5194764669253198
+   },
+   "train wape": {
+    "current form": 0.03960190077576523,
+    "one shared carry-over": 0.0404661510068305
+   },
+   "loss gap": {
+    "current form": 0.37322312914769284,
+    "one shared carry-over": 0.482329255181444
+   },
+   "wape gap": {
+    "current form": 0.005888984790156704,
+    "one shared carry-over": 0.006896034835927774
+   },
+   "gate": {
+    "current form": true,
+    "one shared carry-over": true
+   }
+  },
+  "verdicts": {
+   "one shared carry-over": false
+  }
+ },
+ "round 4 window of 4 weeks": {
+  "rows": {
+   "val loss": {
+    "current form": 1.886327837895997,
+    "window of 4 weeks": 1.9340690598935293
+   },
+   "change": {
+    "current form": 0.0,
+    "window of 4 weeks": 0.04774122199753256
+   },
+   "noise": {
+    "current form": 0.0,
+    "window of 4 weeks": 0.03980446172660356
+   },
+   "val wape": {
+    "current form": 0.045490885565921936,
+    "window of 4 weeks": 0.04614467877019754
+   },
+   "train loss": {
+    "current form": 1.513104708748304,
+    "window of 4 weeks": 1.5283887886062208
+   },
+   "train wape": {
+    "current form": 0.03960190077576523,
+    "window of 4 weeks": 0.040051727826041585
+   },
+   "loss gap": {
+    "current form": 0.37322312914769284,
+    "window of 4 weeks": 0.40568027128730844
+   },
+   "wape gap": {
+    "current form": 0.005888984790156704,
+    "window of 4 weeks": 0.0060929509441559546
+   },
+   "gate": {
+    "current form": true,
+    "window of 4 weeks": true
+   }
+  },
+  "verdicts": {
+   "window of 4 weeks": false
+  }
+ },
+ "round 4 richer parts": {
+  "rows": {
+   "val loss": {
+    "current form": 1.886327837895997,
+    "four Fourier pairs": 1.8230219215855408,
+    "five trend knots": 1.998234104453294,
+    "window of 12 weeks": 1.8885110343032925
+   },
+   "change": {
+    "current form": 0.0,
+    "four Fourier pairs": -0.06330591631045573,
+    "five trend knots": 0.11190626655729735,
+    "window of 12 weeks": 0.00218319640729564
+   },
+   "noise": {
+    "current form": 0.0,
+    "four Fourier pairs": 0.04678667386831263,
+    "five trend knots": 0.1582914216246225,
+    "window of 12 weeks": 0.004998630638695553
+   },
+   "val wape": {
+    "current form": 0.045490885565921936,
+    "four Fourier pairs": 0.04509427207762807,
+    "five trend knots": 0.04711032774305059,
+    "window of 12 weeks": 0.045482198755071764
+   },
+   "train loss": {
+    "current form": 1.513104708748304,
+    "four Fourier pairs": 1.4757774082635626,
+    "five trend knots": 1.4904871948657081,
+    "window of 12 weeks": 1.5078053495112298
+   },
+   "train wape": {
+    "current form": 0.03960190077576523,
+    "four Fourier pairs": 0.039170370285818545,
+    "five trend knots": 0.03913901519930284,
+    "window of 12 weeks": 0.03963084799691918
+   },
+   "loss gap": {
+    "current form": 0.37322312914769284,
+    "four Fourier pairs": 0.34724451332197814,
+    "five trend knots": 0.507746909587586,
+    "window of 12 weeks": 0.3807056847920627
+   },
+   "wape gap": {
+    "current form": 0.005888984790156704,
+    "four Fourier pairs": 0.005923901791809523,
+    "five trend knots": 0.00797131254374775,
+    "window of 12 weeks": 0.005851350758152581
+   },
+   "gate": {
+    "current form": true,
+    "four Fourier pairs": true,
+    "five trend knots": true,
+    "window of 12 weeks": true
+   }
+  },
+  "verdicts": {
+   "four Fourier pairs": true,
+   "five trend knots": false,
+   "window of 12 weeks": false
+  }
+ },
+ "round 5 media unit": {
+  "rows": {
+   "val loss": {
+    "current form": 1.8230219215855408,
+    "exposure at a constant price": 1.7940232396028026
+   },
+   "change": {
+    "current form": 0.0,
+    "exposure at a constant price": -0.02899868198273825
+   },
+   "noise": {
+    "current form": 0.0,
+    "exposure at a constant price": 0.032530308812593896
+   },
+   "val wape": {
+    "current form": 0.04509427207762807,
+    "exposure at a constant price": 0.0446267907389481
+   },
+   "train loss": {
+    "current form": 1.4757774082635626,
+    "exposure at a constant price": 1.4749845797551848
+   },
+   "train wape": {
+    "current form": 0.039170370285818545,
+    "exposure at a constant price": 0.0389585840355103
+   },
+   "loss gap": {
+    "current form": 0.34724451332197814,
+    "exposure at a constant price": 0.3190386598476178
+   },
+   "wape gap": {
+    "current form": 0.005923901791809523,
+    "exposure at a constant price": 0.005668206703437796
+   },
+   "gate": {
+    "current form": true,
+    "exposure at a constant price": true
+   }
+  },
+  "verdicts": {
+   "exposure at a constant price": false
+  }
+ },
+ "round 6 softening": {
+  "rows": {
+   "val loss": {
+    "current form": 1.8230219215855408,
+    "soften 0.1": 1.8206284644736983,
+    "soften 0.2": 1.8180882555352138,
+    "soften 0.3": 1.814850791074554,
+    "soften 0.5": 1.8091213879037151
+   },
+   "change": {
+    "current form": 0.0,
+    "soften 0.1": -0.002393457111842856,
+    "soften 0.2": -0.0049336660503270235,
+    "soften 0.3": -0.008171130510987057,
+    "soften 0.5": -0.01390053368182581
+   },
+   "noise": {
+    "current form": 0.0,
+    "soften 0.1": 0.0006611533386999145,
+    "soften 0.2": 0.0025496763209673307,
+    "soften 0.3": 0.0031362204552335938,
+    "soften 0.5": 0.005345606455521563
+   },
+   "val wape": {
+    "current form": 0.04509427207762807,
+    "soften 0.1": 0.04506988640457857,
+    "soften 0.2": 0.04504985088507295,
+    "soften 0.3": 0.045004886056503476,
+    "soften 0.5": 0.044938049655675966
+   },
+   "train loss": {
+    "current form": 1.4757774082635626,
+    "soften 0.1": 1.4756130487968178,
+    "soften 0.2": 1.475374081826371,
+    "soften 0.3": 1.4753894501315323,
+    "soften 0.5": 1.4748294449179533
+   },
+   "train wape": {
+    "current form": 0.039170370285818545,
+    "soften 0.1": 0.039168856066495415,
+    "soften 0.2": 0.039166920757020496,
+    "soften 0.3": 0.039168362916736664,
+    "soften 0.5": 0.0391637560180559
+   },
+   "loss gap": {
+    "current form": 0.34724451332197814,
+    "soften 0.1": 0.34501541567688054,
+    "soften 0.2": 0.34271417370884283,
+    "soften 0.3": 0.3394613409430216,
+    "soften 0.5": 0.3342919429857618
+   },
+   "wape gap": {
+    "current form": 0.005923901791809523,
+    "soften 0.1": 0.005901030338083153,
+    "soften 0.2": 0.005882930128052452,
+    "soften 0.3": 0.005836523139766812,
+    "soften 0.5": 0.005774293637620068
+   },
+   "gate": {
+    "current form": true,
+    "soften 0.1": true,
+    "soften 0.2": true,
+    "soften 0.3": true,
+    "soften 0.5": true
+   }
+  },
+  "verdicts": {
+   "soften 0.1": true,
+   "soften 0.2": true,
+   "soften 0.3": true,
+   "soften 0.5": true
+  }
+ },
+ "round 7 likelihood": {
+  "rows": {
+   "val loss": {
+    "current form": 1.8091213879037151,
+    "negative binomial": 1.8617206184441433
+   },
+   "change": {
+    "current form": 0.0,
+    "negative binomial": 0.052599230540428143
+   },
+   "noise": {
+    "current form": 0.0,
+    "negative binomial": 0.05498673903406438
+   },
+   "val wape": {
+    "current form": 0.044938049655675966,
+    "negative binomial": 0.04584265469845653
+   },
+   "train loss": {
+    "current form": 1.4748294449179533,
+    "negative binomial": 1.4611622608227215
+   },
+   "train wape": {
+    "current form": 0.0391637560180559,
+    "negative binomial": 0.039685086230898406
+   },
+   "loss gap": {
+    "current form": 0.3342919429857618,
+    "negative binomial": 0.4005583576214218
+   },
+   "wape gap": {
+    "current form": 0.005774293637620068,
+    "negative binomial": 0.006157568467558126
+   },
+   "gate": {
+    "current form": true,
+    "negative binomial": true
+   }
+  },
+  "verdicts": {
+   "negative binomial": false
+  }
+ },
+ "round 8 pooling": {
+  "rows": {
+   "val loss": {
+    "partial": 1.8022579507241314,
+    "none": 1.8079425977597707,
+    "full": 1.7749586929219439
+   },
+   "change": {
+    "partial": 0.0,
+    "none": 0.005684647035639312,
+    "full": -0.027299257802187726
+   },
+   "noise": {
+    "partial": 0.0,
+    "none": 0.019130418852086193,
+    "full": 0.10698695387775847
+   },
+   "val wape": {
+    "partial": 0.04495428227674747,
+    "none": 0.04482696481000635,
+    "full": 0.04440910885064149
+   },
+   "train loss": {
+    "partial": 1.479484631948054,
+    "none": 1.4717938366558454,
+    "full": 1.5309634612245953
+   },
+   "train wape": {
+    "partial": 0.039274814084737715,
+    "none": 0.03917541938274949,
+    "full": 0.04002244421612419
+   },
+   "loss gap": {
+    "partial": 0.3227733187760775,
+    "none": 0.33614876110392533,
+    "full": 0.2439952316973486
+   },
+   "wape gap": {
+    "partial": 0.005679468192009755,
+    "none": 0.005651545427256863,
+    "full": 0.004386664634517298
+   },
+   "gate": {
+    "partial": true,
+    "none": true,
+    "full": true
+   },
+   "largest split R-hat": {
+    "partial": 1.101929431950552,
+    "none": 1.0174805872044324,
+    "full": 2.5990891057523178
+   },
+   "smallest effective sample size": {
+    "partial": 62.12017244079382,
+    "none": 371.910013659743,
+    "full": 124.82183217001084
+   },
+   "divergent draws": {
+    "partial": 53,
+    "none": 0,
+    "full": 302
+   },
+   "worst region loss": {
+    "partial": 2.347966539382967,
+    "none": 2.373721861433038,
+    "full": 2.094059467324043
+   }
+  },
+  "spread medians": [
+   0.1479719309608647,
+   0.17735477366371413,
+   0.15709652804999313,
+   0.2817256487063972,
+   0.1414259963080689
+  ],
+  "taken": "partial"
+ },
+ "round 9 separability": {
+  "national": {
+   "search": {
+    "search": NaN,
+    "social": 0.88475,
+    "video": 0.72575,
+    "influencer": 0.98675,
+    "blogs": 0.06875
+   },
+   "social": {
+    "search": 0.11525,
+    "social": NaN,
+    "video": 0.00975,
+    "influencer": 1.0,
+    "blogs": 0.0
+   },
+   "video": {
+    "search": 0.27425,
+    "social": 0.99025,
+    "video": NaN,
+    "influencer": 1.0,
+    "blogs": 0.0
+   },
+   "influencer": {
+    "search": 0.01325,
+    "social": 0.0,
+    "video": 0.0,
+    "influencer": NaN,
+    "blogs": 0.0
+   },
+   "blogs": {
+    "search": 0.93125,
+    "social": 1.0,
+    "video": 1.0,
+    "influencer": 1.0,
+    "blogs": NaN
+   }
+  },
+  "pairs apart": 8,
+  "groups": [
+   [
+    "search"
+   ],
+   [
+    "social"
+   ],
+   [
+    "video"
+   ],
+   [
+    "influencer"
+   ],
+   [
+    "blogs"
+   ]
+  ],
+  "by region": {
+   "Ontario": 6,
+   "Quebec": 8,
+   "British Columbia": 8,
+   "Prairies and Atlantic": 6
+  },
+  "regions apart by channel": {
+   "search": 0,
+   "social": 3,
+   "video": 1,
+   "influencer": 4,
+   "blogs": 2
+  },
+  "convergence": {
+   "largest split R-hat": 1.0104519408974544,
+   "smallest rough effective sample size": 574.3142058145371,
+   "divergent draws": 7
+  }
+ },
+ "round 10 search": {
+  "forms": 12,
+  "best differs in": {
+   "soften": 0.3
+  },
+  "change": -0.005598193093346693,
+  "noise": 0.001366874981169356,
+  "adopted": true
+ },
+ "chosen form": {
+  "carry_by": "input",
+  "controls": [
+   "promo_discount",
+   "competitor_promo_index",
+   "log_search_index",
+   "holiday_days",
+   "school_break"
+  ],
+  "fourier": 4,
+  "inputs": "spend",
+  "knots": 2,
+  "likelihood": "student_sqrt",
+  "lmax": 8,
+  "pool_cost": "partial",
+  "pool_half": "full",
+  "size": "population",
+  "soften": 0.3
+ },
+ "chosen form fast fit": {
+  "val loss": 1.8023491594307641,
+  "change": 0.0,
+  "noise": 0.0,
+  "val wape": 0.044947335578104104,
+  "train loss": 1.476972378928001,
+  "train wape": 0.03922135255397301,
+  "loss gap": 0.3253767805027632,
+  "wape gap": 0.005725983024131097,
+  "gate": true
+ },
+ "block tests": {
+  "rows": {
+   "val loss": {
+    "current form": 1.8023491594307641,
+    "without promo_discount": 3.348165758795321,
+    "without competitor_promo_index": 2.0864393042391436,
+    "without log_search_index": 2.7674969352192944,
+    "without holiday_days": 1.9114442613478377,
+    "without school_break": 1.9137536039231127,
+    "without all controls": 4.475741785685717,
+    "without the yearly cycle": 2.1639386040331616,
+    "one carry-over for all channels": 1.903027814464949,
+    "one curve per region (no sharing)": 1.808788738777591,
+    "no scaling by population": 1.8181475587191902,
+    "exposure at a constant price": 1.772565525952637,
+    "negative binomial": 1.8296536076871233,
+    "no softening": 1.7979150195004772,
+    "window of 4 weeks": 1.8550002802245045
+   },
+   "change": {
+    "current form": 0.0,
+    "without promo_discount": 1.545816599364557,
+    "without competitor_promo_index": 0.28409014480837985,
+    "without log_search_index": 0.9651477757885305,
+    "without holiday_days": 0.10909510191707372,
+    "without school_break": 0.11140444449234849,
+    "without all controls": 2.6733926262549526,
+    "without the yearly cycle": 0.36158944460239767,
+    "one carry-over for all channels": 0.10067865503418505,
+    "one curve per region (no sharing)": 0.006439579346826818,
+    "no scaling by population": 0.01579839928842619,
+    "exposure at a constant price": -0.029783633478127014,
+    "negative binomial": 0.02730444825635936,
+    "no softening": -0.004434139930286907,
+    "window of 4 weeks": 0.05265112079374046
+   },
+   "noise": {
+    "current form": 0.0,
+    "without promo_discount": 0.5252061256251821,
+    "without competitor_promo_index": 0.11047040971797141,
+    "without log_search_index": 0.08098819318787517,
+    "without holiday_days": 0.08282613449706355,
+    "without school_break": 0.09873430782752794,
+    "without all controls": 0.6436402218159807,
+    "without the yearly cycle": 0.1147663784968209,
+    "one carry-over for all channels": 0.06772835498593388,
+    "one curve per region (no sharing)": 0.024107182592794808,
+    "no scaling by population": 0.01879627239813446,
+    "exposure at a constant price": 0.03879949390272104,
+    "negative binomial": 0.04403652941987831,
+    "no softening": 0.00260001677706226,
+    "window of 4 weeks": 0.034445923539336065
+   },
+   "val wape": {
+    "current form": 0.044947335578104104,
+    "without promo_discount": 0.060452297568413874,
+    "without competitor_promo_index": 0.049067193742033444,
+    "without log_search_index": 0.056726176247813107,
+    "without holiday_days": 0.04644987087577808,
+    "without school_break": 0.045842313694978626,
+    "without all controls": 0.06985695231272758,
+    "without the yearly cycle": 0.049566525930170996,
+    "one carry-over for all channels": 0.04637931548595455,
+    "one curve per region (no sharing)": 0.0452148860151159,
+    "no scaling by population": 0.04517376401872156,
+    "exposure at a constant price": 0.044513116049527526,
+    "negative binomial": 0.045540249409428,
+    "no softening": 0.04493170506822833,
+    "window of 4 weeks": 0.0455813908682917
+   },
+   "train loss": {
+    "current form": 1.476972378928001,
+    "without promo_discount": 3.0742778093910883,
+    "without competitor_promo_index": 1.6762880057869611,
+    "without log_search_index": 1.9230581165978993,
+    "without holiday_days": 1.5530583978861998,
+    "without school_break": 1.5948421209650556,
+    "without all controls": 3.6261631894596444,
+    "without the yearly cycle": 1.6838962354869977,
+    "one carry-over for all channels": 1.4902538971410217,
+    "one curve per region (no sharing)": 1.4875568624304976,
+    "no scaling by population": 1.4796675404966568,
+    "exposure at a constant price": 1.4743132693129029,
+    "negative binomial": 1.465069932287445,
+    "no softening": 1.4749485690341273,
+    "window of 4 weeks": 1.4892022585416527
+   },
+   "train wape": {
+    "current form": 0.03922135255397301,
+    "without promo_discount": 0.053913704480076895,
+    "without competitor_promo_index": 0.042428601330726394,
+    "without log_search_index": 0.04460570030534235,
+    "without holiday_days": 0.04070204362823325,
+    "without school_break": 0.040779603779733595,
+    "without all controls": 0.05975285678524292,
+    "without the yearly cycle": 0.04271461819243756,
+    "one carry-over for all channels": 0.04002598475196679,
+    "one curve per region (no sharing)": 0.03939703139651047,
+    "no scaling by population": 0.03941484647005518,
+    "exposure at a constant price": 0.038990169890992014,
+    "negative binomial": 0.03965574973659028,
+    "no softening": 0.03918971578564889,
+    "window of 4 weeks": 0.039561377170454624
+   },
+   "loss gap": {
+    "current form": 0.3253767805027632,
+    "without promo_discount": 0.2738879494042328,
+    "without competitor_promo_index": 0.41015129845218246,
+    "without log_search_index": 0.8444388186213951,
+    "without holiday_days": 0.3583858634616379,
+    "without school_break": 0.31891148295805705,
+    "without all controls": 0.8495785962260722,
+    "without the yearly cycle": 0.4800423685461639,
+    "one carry-over for all channels": 0.4127739173239273,
+    "one curve per region (no sharing)": 0.3212318763470934,
+    "no scaling by population": 0.3384800182225334,
+    "exposure at a constant price": 0.2982522566397341,
+    "negative binomial": 0.3645836753996783,
+    "no softening": 0.32296645046634986,
+    "window of 4 weeks": 0.3657980216828518
+   },
+   "wape gap": {
+    "current form": 0.005725983024131097,
+    "without promo_discount": 0.006538593088336979,
+    "without competitor_promo_index": 0.00663859241130705,
+    "without log_search_index": 0.01212047594247076,
+    "without holiday_days": 0.005747827247544829,
+    "without school_break": 0.005062709915245031,
+    "without all controls": 0.01010409552748466,
+    "without the yearly cycle": 0.006851907737733434,
+    "one carry-over for all channels": 0.006353330733987764,
+    "one curve per region (no sharing)": 0.005817854618605428,
+    "no scaling by population": 0.0057589175486663785,
+    "exposure at a constant price": 0.005522946158535512,
+    "negative binomial": 0.005884499672837724,
+    "no softening": 0.005741989282579435,
+    "window of 4 weeks": 0.0060200136978370775
+   },
+   "gate": {
+    "current form": true,
+    "without promo_discount": true,
+    "without competitor_promo_index": true,
+    "without log_search_index": true,
+    "without holiday_days": true,
+    "without school_break": true,
+    "without all controls": true,
+    "without the yearly cycle": true,
+    "one carry-over for all channels": true,
+    "one curve per region (no sharing)": true,
+    "no scaling by population": true,
+    "exposure at a constant price": true,
+    "negative binomial": true,
+    "no softening": true,
+    "window of 4 weeks": true
+   }
+  },
+  "verdicts": {
+   "without promo_discount": false,
+   "without competitor_promo_index": false,
+   "without log_search_index": false,
+   "without holiday_days": false,
+   "without school_break": false,
+   "without all controls": false,
+   "without the yearly cycle": false,
+   "one carry-over for all channels": false,
+   "one curve per region (no sharing)": true,
+   "no scaling by population": true,
+   "exposure at a constant price": true,
+   "negative binomial": true,
+   "no softening": true,
+   "window of 4 weeks": false
+  }
+ },
+ "leak check": {
+  "loss inside folds": 1.8023491594307641,
+  "flattered by": 0.0
+ },
+ "sampler on folds": {
+  "val loss": 1.78664280876486,
+  "change": 0.0,
+  "noise": 0.0,
+  "val wape": 0.04481167225237024,
+  "train loss": 1.4766911632476996,
+  "train wape": 0.039218478218861395,
+  "loss gap": 0.3099516455171605,
+  "wape gap": 0.005593194033508844,
+  "gate": true,
+  "single_draw_train_loss": 1.558388657607806,
+  "single_draw_val_loss": 1.9047660598910514
+ }
+}

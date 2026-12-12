@@ -1,0 +1,47 @@
+{
+ "regions": [
+  "Ontario",
+  "Quebec",
+  "British Columbia",
+  "Prairies and Atlantic"
+ ],
+ "channels": [
+  "search",
+  "social",
+  "video",
+  "influencer",
+  "blogs"
+ ],
+ "population": [
+  16100000.0,
+  9100000.0,
+  5700000.0,
+  10300000.0
+ ],
+ "first_week": "2022-07-04",
+ "last_week": "2026-11-23",
+ "lmax": 8,
+ "slope": [
+  1.0,
+  1.0,
+  1.1,
+  1.0,
+  1.0
+ ],
+ "decay": [
+  0.15,
+  0.3,
+  0.4,
+  0.5,
+  0.6
+ ],
+ "follow_season": [
+  0.4,
+  0.4,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "seed": 20261211,
+ "note": "half and costlow in answer_key.npz are by region and channel, in dollars per 1000 people and week and in dollars per order at low spend; exposure is spend per 1000 people at a constant price of exposure"
+}

@@ -1,0 +1,33 @@
+{
+ "company": "NorthPlate, a fictional Canadian meal-kit and prepared-meal delivery company (simulated)",
+ "currency": "CAD",
+ "plan": {
+  "net_sales_per_year": 12500000,
+  "average_order_value": 100,
+  "orders_per_year": 120500,
+  "paid_media_per_year": 616000,
+  "paid_media_share_of_sales": 0.049
+ },
+ "cost_structure_share_of_net_sales": {
+  "cost_of_goods_sold_food_packaging_kitchen_labour_delivery": 0.58,
+  "gross_margin": 0.42,
+  "paid_media": 0.049,
+  "wages_and_salaries_office_tech_customer_care_marketing_team": 0.165,
+  "rent_utilities_software_and_other_administration": 0.105,
+  "depreciation_and_amortization": 0.04,
+  "operating_profit": 0.061
+ },
+ "value_of_one_more_order": {
+  "definition": "contribution margin before marketing: average order value times gross margin",
+  "value": 42.0,
+  "break_even_sales_per_ad_dollar": 2.38
+ },
+ "anchors_from_public_reports": [
+  {"company": "Goodfood Market Corp. (TSX: FOOD), fiscal 2025, 52 weeks ended 2025-09-06", "figures": "net sales 120.9M, cost of goods sold 70.5M (58.3%), gross margin 41.7%, selling, general and administrative expenses 45.4M (37.5%), depreciation and amortization 6.0M (4.9%), 66,000 active customers; the report links the fall in active customers to lower marketing spend and names summer and the winter holidays as the weak seasons", "url": "https://cdn.makegoodfood.ca/images/investors/docs/2025/q4/GDFD_Q4_2025_Annual_Report_en.pdf"},
+  {"company": "Kits Eyecare Ltd. (TSX: KITS), fiscal 2025", "figures": "revenue 202.5M, gross margin 35.6%, fulfillment 10.5% of revenue, marketing 30.0M or 14.8% of revenue, general and administrative 11.8M (5.8%), operating income 6.5M (3.2%)", "url": "https://s206.q4cdn.com/869945739/files/doc_financials/2025/q4/FY25_KITS_MDA.pdf"},
+  {"company": "DAVIDsTEA Inc., fiscal 2025 (year ended 2026-01-31)", "figures": "sales 61.0M, net income 2.9M (4.8% of sales)", "url": "https://www.newsfilecorp.com/release/294800/DAVIDsTEA-Returns-to-Profitability-in-Fiscal-2025-Reports-Strong-Fourth-Quarter-Results"},
+  {"company": "Roots Corporation, fiscal 2025", "figures": "sales 277.7M, gross margin 61.3%, selling, general and administrative expenses 155.5M (56%), net income 4.7M", "url": "https://www.businesswire.com/news/home/20260409831884/en/Roots-Reports-Strong-Fourth-Quarter-and-Fiscal-2025-Results"},
+  {"company": "Business Development Bank of Canada, guidance for small businesses", "figures": "marketing budget as a loose rule 2% to 5% of revenue for firms selling to businesses and 5% to 10% for firms selling to consumers; a 2019 survey of more than 1,400 Canadian businesses found average small business marketing costs of just over 30,000 a year, about twice that for 20 to 49 employees", "url": "https://www.bdc.ca/en/articles-tools/marketing-sales-export/marketing/what-average-marketing-budget-for-small-business"}
+ ],
+ "how_the_plan_was_set": "The company is sized at about one tenth of Goodfood. Cost of goods and gross margin follow Goodfood. Paid media is about 5% of net sales (about 51 thousand dollars a month), the low end of the range BDC gives for consumer businesses and well below the 14.8% of Kits. Wages, rent and administration together with paid media come to 32% of net sales, below Goodfood's 37.5% in a year of falling sales, which leaves an operating profit of about 6% before finance costs and tax, in line with the 3% to 6% reported by Kits and DAVIDsTEA. No television and no out-of-home: only search, social, short video, influencers and sponsored food blogs."
+}

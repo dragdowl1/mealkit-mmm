@@ -1,0 +1,305 @@
+{
+ "note": "Published reference values for carry-over, saturation, effect size, trend and seasonality in marketing mix models, read on the cited pages on 2026-12-08. Kind is primary for library documentation, source code and papers, and rule of thumb for vendor notes that give no source. The block starting_priors is one way to turn them into priors for seven common channel types; adapt it to the channels at hand and check the pages again when the libraries change. Three entries from Sun et al. (2017) on models with several geos were added on 2026-12-09.",
+ "references": [
+  {
+   "source": "Robyn (Meta), Features page",
+   "parameter": "geometric carry-over theta, weekly data",
+   "value": "TV 0.3 to 0.8, out-of-home, print and radio 0.1 to 0.4, digital 0.0 to 0.3",
+   "applies_to": "by media type",
+   "kind": "primary",
+   "url": "https://facebookexperimental.github.io/Robyn/docs/features/"
+  },
+  {
+   "source": "Robyn (Meta), demo script",
+   "parameter": "example theta ranges",
+   "value": "paid social and paid search 0 to 0.3, newsletter 0.1 to 0.4",
+   "applies_to": "paid social, search, email",
+   "kind": "primary",
+   "url": "https://github.com/facebookexperimental/Robyn/blob/main/demo/demo.R"
+  },
+  {
+   "source": "Robyn (Meta), Features page",
+   "parameter": "Hill saturation alpha (shape) and gamma (inflexion as a share of the spend range)",
+   "value": "alpha 0.5 to 3, gamma 0.3 to 1",
+   "applies_to": "all channels",
+   "kind": "primary",
+   "url": "https://facebookexperimental.github.io/Robyn/docs/features/"
+  },
+  {
+   "source": "Robyn (Meta), Features page",
+   "parameter": "Weibull carry-over, cumulative form",
+   "value": "shape 0.0001 to 2, scale 0 to 0.1",
+   "applies_to": "all channels",
+   "kind": "primary",
+   "url": "https://facebookexperimental.github.io/Robyn/docs/features/"
+  },
+  {
+   "source": "Robyn (Meta), Analyst's guide",
+   "parameter": "trend, seasonality and data size",
+   "value": "trend, season and holidays from a Prophet decomposition, about 10 observations per independent variable",
+   "applies_to": "model",
+   "kind": "primary",
+   "url": "https://facebookexperimental.github.io/Robyn/docs/analysts-guide-to-MMM/"
+  },
+  {
+   "source": "Meridian (Google), default priors",
+   "parameter": "return on investment of a channel",
+   "value": "LogNormal(0.2, 0.9), mean about 1.83",
+   "applies_to": "all paid channels, revenue target",
+   "kind": "primary",
+   "url": "https://developers.google.com/meridian/docs/advanced-modeling/default-prior-distributions"
+  },
+  {
+   "source": "Meridian (Google), target without revenue",
+   "parameter": "share of the target that comes from all paid media",
+   "value": "mean 40%, standard deviation 20%",
+   "applies_to": "all paid channels together",
+   "kind": "primary",
+   "url": "https://developers.google.com/meridian/docs/advanced-modeling/unknown-revenue-kpi-default"
+  },
+  {
+   "source": "Meridian (Google), default priors",
+   "parameter": "geometric decay alpha",
+   "value": "Uniform(0, 1)",
+   "applies_to": "all channels",
+   "kind": "primary",
+   "url": "https://developers.google.com/meridian/docs/advanced-modeling/default-prior-distributions"
+  },
+  {
+   "source": "Meridian (Google), carry-over settings",
+   "parameter": "decay alpha when effects are short or long",
+   "value": "Beta(1, 3) for short effects, Beta(3, 1) for long effects",
+   "applies_to": "by belief about the channel",
+   "kind": "primary",
+   "url": "https://developers.google.com/meridian/docs/advanced-modeling/set-adstock-decay-spec-parameter"
+  },
+  {
+   "source": "Meridian (Google), default priors",
+   "parameter": "Hill half-saturation ec and slope",
+   "value": "ec TruncatedNormal(0.8, 0.8) between 0.1 and 10, in units of the median non-zero spend, slope fixed at 1",
+   "applies_to": "all channels",
+   "kind": "primary",
+   "url": "https://developers.google.com/meridian/docs/advanced-modeling/default-prior-distributions"
+  },
+  {
+   "source": "Meridian (Google), maximum lag",
+   "parameter": "longest lag of the carry-over",
+   "value": "default 8 weeks, 2 to 10 gives a good balance for geometric decay",
+   "applies_to": "all channels",
+   "kind": "primary",
+   "url": "https://developers.google.com/meridian/docs/advanced-modeling/set-max-lag-parameter"
+  },
+  {
+   "source": "Meridian (Google), saturation and lagging",
+   "parameter": "order of the two transformations",
+   "value": "carry-over first, then saturation, by default",
+   "applies_to": "all channels",
+   "kind": "primary",
+   "url": "https://developers.google.com/meridian/docs/basics/media-saturation-lagging"
+  },
+  {
+   "source": "Meridian (Google), knots",
+   "parameter": "trend flexibility",
+   "value": "start with 1 knot for a national model and increase gradually",
+   "applies_to": "time effects",
+   "kind": "primary",
+   "url": "https://developers.google.com/meridian/docs/advanced-modeling/setting-knots"
+  },
+  {
+   "source": "Meridian (Google), control variables",
+   "parameter": "choice of controls",
+   "value": "include confounders, exclude mediators",
+   "applies_to": "controls",
+   "kind": "primary",
+   "url": "https://developers.google.com/meridian/docs/advanced-modeling/control-variables"
+  },
+  {
+   "source": "LightweightMMM (Google), source code",
+   "parameter": "carry-over and saturation priors",
+   "value": "lag weight Beta(2, 1), retention rate Beta(1, 1), half-saturation Gamma(1, 1), slope Gamma(1, 1)",
+   "applies_to": "all channels",
+   "kind": "primary",
+   "url": "https://github.com/google/lightweight_mmm/blob/main/lightweight_mmm/models.py"
+  },
+  {
+   "source": "LightweightMMM (Google), source code",
+   "parameter": "seasonality",
+   "value": "2 Fourier degrees with a period of 52 weeks",
+   "applies_to": "model",
+   "kind": "primary",
+   "url": "https://github.com/google/lightweight_mmm/blob/main/lightweight_mmm/lightweight_mmm.py"
+  },
+  {
+   "source": "PyMC-Marketing, GeometricAdstock",
+   "parameter": "geometric decay alpha",
+   "value": "Beta(1, 3), mean 0.25",
+   "applies_to": "all channels",
+   "kind": "primary",
+   "url": "https://www.pymc-marketing.io/en/stable/api/generated/pymc_marketing.mmm.components.adstock.GeometricAdstock.html"
+  },
+  {
+   "source": "PyMC-Marketing, LogisticSaturation",
+   "parameter": "saturation rate lam and effect size beta",
+   "value": "lam Gamma(3, 1), beta HalfNormal(2) on a target scaled by its maximum",
+   "applies_to": "all channels",
+   "kind": "primary",
+   "url": "https://www.pymc-marketing.io/en/stable/api/generated/pymc_marketing.mmm.components.saturation.LogisticSaturation.html"
+  },
+  {
+   "source": "PyMC-Marketing, HillSaturation",
+   "parameter": "Hill slope, half-saturation kappa and effect size beta",
+   "value": "HalfNormal(1.5) each, spend scaled by its maximum",
+   "applies_to": "all channels",
+   "kind": "primary",
+   "url": "https://www.pymc-marketing.io/en/stable/api/generated/pymc_marketing.mmm.components.saturation.HillSaturation.html"
+  },
+  {
+   "source": "PyMC-Marketing, example notebook",
+   "parameter": "effect size prior from spend",
+   "value": "the width of each channel's effect prior is set in proportion to its share of spend, a starting point to be replaced by lift tests",
+   "applies_to": "all channels",
+   "kind": "primary",
+   "url": "https://www.pymc-marketing.io/en/stable/notebooks/mmm/mmm_example.html"
+  },
+  {
+   "source": "PyMC-Marketing, example notebook and case study",
+   "parameter": "seasonality and longest lag",
+   "value": "2 to 5 yearly Fourier terms, longest lag 6 to 8 weeks",
+   "applies_to": "model",
+   "kind": "primary",
+   "url": "https://www.pymc-marketing.io/en/stable/notebooks/mmm/mmm_case_study.html"
+  },
+  {
+   "source": "Jin, Wang, Sun, Chan and Koehler (2017), Bayesian Methods for Media Mix Modeling with Carryover and Shape Effects",
+   "parameter": "priors of the simulation study",
+   "value": "retention Beta(3, 3), half-saturation Beta(2, 2) on spend scaled to 0 to 1, slope Gamma(3, 1), longest lag 13 weeks, the half-saturation prior should stay inside the range of observed spend",
+   "applies_to": "generic",
+   "kind": "primary",
+   "url": "https://storage.googleapis.com/gweb-research2023-media/pubtools/3806.pdf"
+  },
+  {
+   "source": "Chan and Perry (2017), Challenges and Opportunities in Media Mix Modeling",
+   "parameter": "data size",
+   "value": "7 to 10 data points per parameter",
+   "applies_to": "model",
+   "kind": "primary",
+   "url": "https://storage.googleapis.com/gweb-research2023-media/pubtools/3803.pdf"
+  },
+  {
+   "source": "Thinkbox, Profit Ability 2",
+   "parameter": "share of the payback that arrives in the first week",
+   "value": "generic paid search 30.5%, paid social 15.1%",
+   "applies_to": "search, social",
+   "kind": "primary",
+   "url": "https://www.thinkbox.tv/news-and-opinion/newsroom/profit-ability-2"
+  },
+  {
+   "source": "Sahni, Zou and Chintagunta (2017), field experiments with email offers",
+   "parameter": "carry-over of email offers",
+   "value": "the effect carries over to the week after the promotion expires",
+   "applies_to": "email",
+   "kind": "primary",
+   "url": "https://www.gsb.stanford.edu/faculty-research/publications/do-targeted-discount-offers-serve-advertising-evidence-70-field"
+  },
+  {
+   "source": "MixModeler documentation",
+   "parameter": "weekly decay by channel",
+   "value": "paid search 0.0 to 0.3, paid social 0.3 to 0.6, display 0.2 to 0.5, sponsorship and public relations 0.7 to 0.9",
+   "applies_to": "by channel",
+   "kind": "rule of thumb",
+   "url": "https://mixmodeler.gitbook.io/mixmodeler-docs/core-concepts/adstock-and-carryover-effects"
+  },
+  {
+   "source": "Improvado blog",
+   "parameter": "weekly decay by channel",
+   "value": "search 0.0 to 0.2, email 0.2 to 0.5, television and video 0.3 to 0.7",
+   "applies_to": "by channel",
+   "kind": "rule of thumb",
+   "url": "https://improvado.io/blog/marketing-mix-modeling"
+  },
+  {
+   "source": "Sun, Wang, Jin, Chan, Koehler (Google, 2017), Geo-level Bayesian Hierarchical Media Mix Modeling",
+   "parameter": "which parameters vary by geo",
+   "value": "carry-over and curve shape shared across geos and different by channel (varying them by geo raises identification problems); intercept, media coefficients and control coefficients vary by geo, normal around a shared mean with a learned standard deviation",
+   "applies_to": "models with several geos or brands",
+   "kind": "primary",
+   "url": "https://research.google/pubs/geo-level-bayesian-hierarchical-media-mix-modeling/"
+  },
+  {
+   "source": "Sun, Wang, Jin, Chan, Koehler (Google, 2017), Geo-level Bayesian Hierarchical Media Mix Modeling",
+   "parameter": "prior on the spread between geos",
+   "value": "bounded, or with most of its mass near zero such as a half-normal; an improper uniform prior on scale parameters can converge slowly",
+   "applies_to": "standard deviations of hierarchical priors",
+   "kind": "primary",
+   "url": "https://research.google/pubs/geo-level-bayesian-hierarchical-media-mix-modeling/"
+  },
+  {
+   "source": "Sun, Wang, Jin, Chan, Koehler (Google, 2017), Geo-level Bayesian Hierarchical Media Mix Modeling",
+   "parameter": "standardisation across geos",
+   "value": "response and media spend per capita of the target population, so that one curve shape can be shared; controls centred within each geo",
+   "applies_to": "models with several geos",
+   "kind": "primary",
+   "url": "https://research.google/pubs/geo-level-bayesian-hierarchical-media-mix-modeling/"
+  }
+ ],
+ "starting_priors": {
+  "decay": {
+   "website": {
+    "a": 1.5,
+    "b": 8.5,
+    "basis": "Robyn digital and paid search range 0 to 0.3, Thinkbox: paid search pays back fastest"
+   },
+   "instagram": {
+    "a": 2.0,
+    "b": 6.0,
+    "basis": "Robyn paid social range 0 to 0.3, PyMC-Marketing default mean 0.25"
+   },
+   "tiktok": {
+    "a": 2.0,
+    "b": 6.0,
+    "basis": "Robyn paid social range 0 to 0.3, PyMC-Marketing default mean 0.25"
+   },
+   "facebook": {
+    "a": 2.0,
+    "b": 6.0,
+    "basis": "Robyn paid social range 0 to 0.3, PyMC-Marketing default mean 0.25"
+   },
+   "youtube": {
+    "a": 3.0,
+    "b": 5.0,
+    "basis": "between Robyn's digital range and its TV range, video rule of thumb 0.3 to 0.7"
+   },
+   "blog": {
+    "a": 2.0,
+    "b": 4.0,
+    "basis": "weakest evidence, Robyn print range 0.1 to 0.4 as the nearest analogue, kept wide"
+   },
+   "email": {
+    "a": 2.0,
+    "b": 8.0,
+    "basis": "Robyn newsletter range 0.1 to 0.4, Sahni et al.: carry-over of about one week"
+   }
+  },
+  "half_saturation": {
+   "distribution": "LogNormal",
+   "median": 0.8,
+   "sigma": 0.8,
+   "unit": "share of the largest weekly spend of the channel",
+   "basis": "Meridian centre 0.8 with a long right tail, Robyn gamma 0.3 to 1 and Jin et al. inside the bulk"
+  },
+  "hill_slope": {
+   "value": 1.0,
+   "basis": "Meridian default, fixed for identifiability"
+  },
+  "cost_per_buyer": {
+   "distribution": "LogNormal",
+   "median": "blended cost per new buyer of the training weeks",
+   "sigma": 1.0,
+   "basis": "same centre for every channel, the idea of the PyMC-Marketing spend-share prior, wide enough for a five-fold difference either way"
+  },
+  "longest_lag_weeks": {
+   "value": 8,
+   "basis": "Meridian default, inside its 2 to 10 range"
+  }
+ }
+}

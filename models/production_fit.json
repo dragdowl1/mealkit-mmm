@@ -1,0 +1,95 @@
+{
+ "form": {
+  "carry_by": "input",
+  "controls": [
+   "promo_discount",
+   "competitor_promo_index",
+   "log_search_index",
+   "holiday_days",
+   "school_break"
+  ],
+  "fourier": 4,
+  "inputs": "spend",
+  "knots": 2,
+  "likelihood": "student_sqrt",
+  "lmax": 8,
+  "pool_cost": "partial",
+  "pool_half": "full",
+  "size": "population",
+  "soften": 0.3
+ },
+ "spec": {
+  "lmax": 8,
+  "carry_by": "input",
+  "likelihood": "student_sqrt",
+  "pool_cost": "partial",
+  "pool_half": "full"
+ },
+ "channels": [
+  "search",
+  "social",
+  "video",
+  "influencer",
+  "blogs"
+ ],
+ "regions": [
+  "Ontario",
+  "Quebec",
+  "British Columbia",
+  "Prairies and Atlantic"
+ ],
+ "weeks": 230,
+ "first week": "2022-07-04",
+ "last week": "2026-11-23",
+ "chains": 4,
+ "draws per chain": 4500,
+ "blended cost": 5.1414181561478545,
+ "scale": [
+  [
+   3549.0769230769233,
+   5383.7692307692305,
+   3132.438596491228,
+   5719.736842105263,
+   3913.5384615384614
+  ],
+  [
+   2006.0,
+   3043.0,
+   1770.5087719298247,
+   3232.8947368421054,
+   2212.0
+  ],
+  [
+   1256.5054945054947,
+   1906.0549450549452,
+   1109.0,
+   2025.0,
+   1385.5384615384617
+  ],
+  [
+   2270.5274725274726,
+   3444.2747252747254,
+   2003.982456140351,
+   3659.2105263157896,
+   2503.6923076923076
+  ]
+ ],
+ "size": [
+  16100.0,
+  9100.0,
+  5700.0,
+  10300.0
+ ],
+ "convergence": {
+  "draws per chain": 4500,
+  "largest R-hat": 1.0010830351308861,
+  "smallest bulk sample size": 2553.878233758646,
+  "smallest tail sample size": 2592.892759773567,
+  "divergent draws": 0,
+  "draws at maximum tree depth": 0,
+  "smallest energy diagnostic": 0.8369530587577941,
+  "largest error of a mean, in posterior standard deviations": 0.021337605618780463,
+  "passed": true
+ },
+ "order": "saturation of the weekly spend first, then carry-over of the orders"
+}
