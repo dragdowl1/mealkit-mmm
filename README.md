@@ -9,129 +9,14 @@ This repository holds the modelling code only: the data simulator, the model, th
 
 ## Contents
 
-- [Model](#model)
 - [Results](#results)
+- [Model](#model)
 - [Repository layout](#repository-layout)
 - [Getting started](#getting-started)
 - [Reproducing the results](#reproducing-the-results)
 - [Data](#data)
 - [Checks](#checks)
 - [References](#references)
-
-## Model
-
-Indices used throughout: $t$ is the week ($1$ to $230$), $g$ the region ($4$), $c$ the channel ($5$), $l$ the lag in weeks ($0$ to $8$).
-
-**1. Expected orders.** The baseline plus what every channel adds:
-
-```math
-\large
-\mu_{t,g} \;=\; b_{t,g} \;+\; \sum_{c=1}^{5} \; \sum_{l=0}^{8} \; w_{c,l} \cdot s_{g,c}\left(x_{t-l,\,g,\,c}\right)
-```
-
-- $\mu_{t,g}$: expected orders of region $g$ in week $t$.
-- $b_{t,g}$: baseline, the orders the region would have without paid media (equation 4).
-- $x_{t,g,c}$: dollars spent on channel $c$ in region $g$ in week $t$; spend before the first week counts as zero.
-- $s_{g,c}(x)$: saturation curve, the orders that a weekly spend of $x$ brings in total (equation 2).
-- $w_{c,l}$: carry-over weight, the share of those orders that arrives $l$ weeks after the spend (equation 3).
-
-The spend of each week is saturated first, then the orders it brings are spread over that week and the 8 after it.
-
-**2. Saturation (diminishing returns).** A Hill curve with slope 1 [12], [14], [15], written with two readable parameters, $\mathrm{cost}$ and $\mathrm{half}$. The cost is partially pooled across regions on the log scale [11], [13]; the half-saturation is one value per channel per head, shared by the regions [11]:
-
-```math
-\large
-s_{g,c}(x) \;=\; \dfrac{x}{\mathrm{cost}_{g,c}} \cdot \dfrac{\mathrm{half}_{g,c}}{\mathrm{half}_{g,c} + x}
-```
-
-```math
-\large
-\begin{aligned}
-&\mathrm{cost}_{g,c} \;=\; \overline{\mathrm{cost}} \cdot \exp\left(m_c + \tau_c \, \varepsilon_{g,c}\right) \\[28pt]
-&\mathrm{half}_{g,c} \;=\; N_g \cdot M_c \cdot \exp\left(h_c\right)
-\end{aligned}
-```
-
-- $\mathrm{cost}_{g,c}$: dollars per order at low spend. The first dollars bring $x / \mathrm{cost}_{g,c}$ orders.
-- $\mathrm{half}_{g,c}$: weekly spend at which a dollar brings half as many orders as at low spend. The curve can never bring more than $\mathrm{half}_{g,c} / \mathrm{cost}_{g,c}$ orders a week.
-- $\overline{\mathrm{cost}}$: blended cost, all spend divided by all orders in the training weeks (CAD 5.14 in the production fit). It only sets the scale of the prior.
-- $m_c$: log cost of channel $c$ against the blended cost, shared by the regions.
-- $\tau_c$: spread of the regions around $m_c$ (partial pooling); $\varepsilon_{g,c}$ is the standardised offset of region $g$.
-- $N_g$: population of region $g$ in thousands.
-- $M_c$: largest weekly spend of channel $c$ per 1000 people, over all regions and training weeks.
-- $h_c$: log half-saturation of channel $c$ as a share of $M_c$, shared by the regions (full pooling), so the curve has the same shape per head everywhere.
-
-**3. Carry-over (delayed response).** Geometric weights that sum to 1, over the week of the spend and the 8 after it, with one decay per channel shared by the regions [15], [16], [17]:
-
-```math
-\large
-w_{c,l} \;=\; \alpha_c^{\,l} \; \Bigg/ \; \sum_{j=0}^{8} \alpha_c^{\,j}
-```
-
-- $\alpha_c$: decay of channel $c$, between 0 and 1, shared by the regions. Each week brings $\alpha_c$ times the orders of the week before; $\alpha_c$ near 0 means nearly all orders come in the week of the spend.
-- $l$, $j$: lag in weeks, from 0 (the week of the spend) to 8.
-
-**4. Baseline.** A piecewise linear trend with 2 knots per region [19], multiplied by a yearly season of 4 Fourier pairs shared by the regions [18] and by five controls [20]: promotion discount, competitor promotions, search interest in the category (log), holidays and school breaks:
-
-```math
-\large
-b_{t,g} \;=\; \mathrm{trend}_g(t) \cdot \exp\left(\mathrm{season}_t^{\top} \gamma\right) \cdot \exp\left(\mathrm{controls}_{t,g}^{\top} \delta\right)
-```
-
-```math
-\large
-\begin{aligned}
-&\mathrm{trend}_g(t) \;=\; \lambda_{g,1} \left(1 - p_t\right) \;+\; \lambda_{g,2} \, p_t \\[28pt]
-&p_t \;=\; \min\left(\dfrac{t - 1}{T - 1}, \; 1\right) \\[28pt]
-&\mathrm{season}_t \;=\; \left( \sin\dfrac{2\pi k \, d_t}{365.25}, \;\; \cos\dfrac{2\pi k \, d_t}{365.25} \right)_{k = 1, \dots, 4} \\[28pt]
-&\mathrm{controls}_{t,g} \;=\; \dfrac{v_{t,g} - \bar{v}_g}{\mathrm{sd}(v)}
-\end{aligned}
-```
-
-- $\mathrm{trend}_g(t)$: level of weekly orders in region $g$, a straight line between two knots.
-- $\lambda_{g,1}$, $\lambda_{g,2}$: the level at the first and at the last training week of region $g$ (both positive).
-- $p_t$: position of week $t$ in the $T$ training weeks, from 0 (first) to 1 (last); it stays at 1 afterwards, so the trend is flat in a forecast.
-- $\mathrm{season}_t$: 8 columns, a sine and a cosine for each of the 4 yearly waves $k$; $d_t$ is the day of the year of week $t$.
-- $\gamma$: 8 season coefficients, shared by the regions. $\exp(\cdot)$ makes the season a percentage change of the trend.
-- $\mathrm{controls}_{t,g}$: the 5 controls, each standardised. $v_{t,g}$ is the raw value, $\bar{v}_g$ its mean in region $g$ and $\mathrm{sd}(v)$ its standard deviation around the region means, all from the training weeks.
-- $\delta$: 5 control coefficients, shared by the regions. One standard deviation of a control changes the baseline by about $100 \cdot \delta$ percent.
-
-**5. Likelihood.** Observed orders around expected orders, Student-t on the square-root scale with one noise level per region:
-
-```math
-\large
-\sqrt{\mathrm{orders}_{t,g}} \;\sim\; \mathrm{StudentT}\left(\nu = 4, \;\; \sqrt{\mu_{t,g}}, \;\; \sigma_g\right)
-```
-
-- $\mathrm{orders}_{t,g}$: observed orders of region $g$ in week $t$.
-- $\nu = 4$: degrees of freedom, fixed. Heavy tails, so that a few unusual weeks do not pull the fit.
-- $\sqrt{\mu_{t,g}}$: centre of the distribution. The square root keeps the noise about equally wide for small and large regions.
-- $\sigma_g$: noise level of region $g$ on the square-root scale.
-
-**6. Priors.** Starting values from the published defaults of the cited libraries (sources as in parts 2 to 4):
-
-```math
-\large
-\begin{aligned}
-&m_c \;\sim\; \mathrm{Normal}\left(-\log\left(1 - 0.3\right), \;\; \sigma = 1.0\right) &\qquad\qquad &\tau_c \;\sim\; \mathrm{HalfNormal}\left(\sigma = 0.3\right) \\[28pt]
-&h_c \;\sim\; \mathrm{Normal}\left(\log\left(0.8 \cdot (1 - 0.3)\right), \;\; \sigma = 0.8\right) &\qquad\qquad &\varepsilon_{g,c} \;\sim\; \mathrm{Normal}\left(0, \;\; \sigma = 1\right) \\[28pt]
-&\alpha_c \;\sim\; \mathrm{Beta}\left(2, \; 6\right) &\qquad\qquad &\lambda_{g,k} \;\sim\; \mathrm{HalfNormal}\left(\sigma = \bar{y}_g\right) \\[28pt]
-&\gamma_j \;\sim\; \mathrm{Normal}\left(0, \;\; \sigma = 0.3\right) &\qquad\qquad &\delta_j \;\sim\; \mathrm{Normal}\left(0, \;\; \sigma = 0.1\right) \\[28pt]
-&\sigma_g \;\sim\; \mathrm{HalfNormal}\left(\sigma = 1\right)
-\end{aligned}
-```
-
-- $\sigma$ inside a distribution is its scale (standard deviation). For $m_c$ and $h_c$ it is on the log scale, which makes $\mathrm{cost}$ and $\mathrm{half}$ LogNormal: the cost around the blended cost, the half-saturation around $0.8$ of the largest week per head.
-- $0.3$ in the priors of $m_c$ and $h_c$ is the softening share explained below.
-- $\bar{y}_g$: mean weekly orders of region $g$ in the training weeks; $k$ is the knot (1 or 2).
-- $\gamma_j$, $\delta_j$: every entry of $\gamma$ and $\delta$ has the same prior.
-- $\mathrm{Beta}(2, 6)$ has mean $0.25$: most orders are expected soon after the spend.
-
-Spend is compared per head of population so that regions can share one curve shape per channel [11]. Both media priors are softened by a share of $0.3$ against the published starting values: the centre of $\mathrm{cost}$ is the blended cost divided by $1 - 0.3$ (so $m_c$ is centred on $-\log(1 - 0.3)$) (an order is expected to cost more), and the median of $\mathrm{half}$ is $0.8 \cdot (1 - 0.3) = 0.56$ of the largest week (saturation is expected earlier). The published values and their sources are in `docs/published_priors.json`.
-
-Inference: NUTS, 4 chains, 2,000 warm-up draws per chain, target acceptance 0.99. The fit on the building weeks (all weeks before the test weeks) keeps 3,000 draws per chain; the production fit on all 230 weeks, saved in `models/`, keeps 4,500. Fast point fits (`pm.find_MAP`) are used for model selection on the folds.
-
-Budget plans follow the fixed-budget policy of Meridian, Robyn and PyMC-Marketing [22], [23], [24]: equal marginal return on profit [21] under limits per budget, with the campaign calendar kept. Every plan is scored per posterior draw against today's plan, which gives three levels: very likely at least (5th percentile), expected (median) and if things go well (90th percentile).
 
 ## Results
 
@@ -150,6 +35,121 @@ Loss is the mean Poisson deviance per region-week; WAPE is the sum of absolute e
 Recommended plan (same total budget, every budget within ±30% of today): expected gain of CAD 91,400 profit a year, 5th percentile CAD 72,200, 90th percentile CAD 106,000; CAD 105,000 under the simulator's true curves.
 
 Known weak spot: the total effect of always-on paid search is the least certain estimate. Its posterior median is 27% below the truth, inside a wide 90% range.
+
+## Model
+
+Indices used throughout: $`t`$ is the week ($`1`$ to $`230`$), $`g`$ the region ($`4`$), $`c`$ the channel ($`5`$), $`l`$ the lag in weeks ($`0`$ to $`8`$).
+
+**1. Expected orders.** The baseline plus what every channel adds:
+
+```math
+\large
+\mu_{t,g} \;=\; b_{t,g} \;+\; \sum_{c=1}^{5} \; \sum_{l=0}^{8} \; w_{c,l} \cdot s_{g,c}\left(x_{t-l,\,g,\,c}\right)
+```
+
+- $`\mu_{t,g}`$: expected orders of region $`g`$ in week $`t`$.
+- $`b_{t,g}`$: baseline, the orders the region would have without paid media (equation 4).
+- $`x_{t,g,c}`$: dollars spent on channel $`c`$ in region $`g`$ in week $`t`$; spend before the first week counts as zero.
+- $`s_{g,c}(x)`$: saturation curve, the orders that a weekly spend of $`x`$ brings in total (equation 2).
+- $`w_{c,l}`$: carry-over weight, the share of those orders that arrives $`l`$ weeks after the spend (equation 3).
+
+The spend of each week is saturated first, then the orders it brings are spread over that week and the 8 after it.
+
+**2. Saturation (diminishing returns).** A Hill curve with slope 1 [12], [14], [15], written with two readable parameters, $`\mathrm{cost}`$ and $`\mathrm{half}`$. The cost is partially pooled across regions on the log scale [11], [13]; the half-saturation is one value per channel per head, shared by the regions [11]:
+
+```math
+\large
+s_{g,c}(x) \;=\; \dfrac{x}{\mathrm{cost}_{g,c}} \cdot \dfrac{\mathrm{half}_{g,c}}{\mathrm{half}_{g,c} + x}
+```
+
+```math
+\large
+\begin{aligned}
+&\mathrm{cost}_{g,c} \;=\; \overline{\mathrm{cost}} \cdot \exp\left(m_c + \tau_c \, \varepsilon_{g,c}\right) \\[28pt]
+&\mathrm{half}_{g,c} \;=\; N_g \cdot M_c \cdot \exp\left(h_c\right)
+\end{aligned}
+```
+
+- $`\mathrm{cost}_{g,c}`$: dollars per order at low spend. The first dollars bring $`x / \mathrm{cost}_{g,c}`$ orders.
+- $`\mathrm{half}_{g,c}`$: weekly spend at which a dollar brings half as many orders as at low spend. The curve can never bring more than $`\mathrm{half}_{g,c} / \mathrm{cost}_{g,c}`$ orders a week.
+- $`\overline{\mathrm{cost}}`$: blended cost, all spend divided by all orders in the training weeks (CAD 5.14 in the production fit). It only sets the scale of the prior.
+- $`m_c`$: log cost of channel $`c`$ against the blended cost, shared by the regions.
+- $`\tau_c`$: spread of the regions around $`m_c`$ (partial pooling); $`\varepsilon_{g,c}`$ is the standardised offset of region $`g`$.
+- $`N_g`$: population of region $`g`$ in thousands.
+- $`M_c`$: largest weekly spend of channel $`c`$ per 1000 people, over all regions and training weeks.
+- $`h_c`$: log half-saturation of channel $`c`$ as a share of $`M_c`$, shared by the regions (full pooling), so the curve has the same shape per head everywhere.
+
+**3. Carry-over (delayed response).** Geometric weights that sum to 1, over the week of the spend and the 8 after it, with one decay per channel shared by the regions [15], [16], [17]:
+
+```math
+\large
+w_{c,l} \;=\; \alpha_c^{\,l} \; \Bigg/ \; \sum_{j=0}^{8} \alpha_c^{\,j}
+```
+
+- $`\alpha_c`$: decay of channel $`c`$, between 0 and 1, shared by the regions. Each week brings $`\alpha_c`$ times the orders of the week before; $`\alpha_c`$ near 0 means nearly all orders come in the week of the spend.
+- $`l`$, $`j`$: lag in weeks, from 0 (the week of the spend) to 8.
+
+**4. Baseline.** A piecewise linear trend with 2 knots per region [19], multiplied by a yearly season of 4 Fourier pairs shared by the regions [18] and by five controls [20]: promotion discount, competitor promotions, search interest in the category (log), holidays and school breaks:
+
+```math
+\large
+b_{t,g} \;=\; \mathrm{trend}_g(t) \cdot \exp\left(\mathrm{season}_t^{\top} \gamma\right) \cdot \exp\left(\mathrm{controls}_{t,g}^{\top} \delta\right)
+```
+
+```math
+\large
+\begin{aligned}
+&\mathrm{trend}_g(t) \;=\; \lambda_{g,1} \left(1 - p_t\right) \;+\; \lambda_{g,2} \, p_t \\[28pt]
+&p_t \;=\; \min\left(\dfrac{t - 1}{T - 1}, \; 1\right) \\[28pt]
+&\mathrm{season}_t \;=\; \left( \sin\dfrac{2\pi k \, d_t}{365.25}, \;\; \cos\dfrac{2\pi k \, d_t}{365.25} \right)_{k = 1, \dots, 4} \\[28pt]
+&\mathrm{controls}_{t,g} \;=\; \dfrac{v_{t,g} - \bar{v}_g}{\mathrm{sd}(v)}
+\end{aligned}
+```
+
+- $`\mathrm{trend}_g(t)`$: level of weekly orders in region $`g`$, a straight line between two knots.
+- $`\lambda_{g,1}`$, $`\lambda_{g,2}`$: the level at the first and at the last training week of region $`g`$ (both positive).
+- $`p_t`$: position of week $`t`$ in the $`T`$ training weeks, from 0 (first) to 1 (last); it stays at 1 afterwards, so the trend is flat in a forecast.
+- $`\mathrm{season}_t`$: 8 columns, a sine and a cosine for each of the 4 yearly waves $`k`$; $`d_t`$ is the day of the year of week $`t`$.
+- $`\gamma`$: 8 season coefficients, shared by the regions. $`\exp(\cdot)`$ makes the season a percentage change of the trend.
+- $`\mathrm{controls}_{t,g}`$: the 5 controls, each standardised. $`v_{t,g}`$ is the raw value, $`\bar{v}_g`$ its mean in region $`g`$ and $`\mathrm{sd}(v)`$ its standard deviation around the region means, all from the training weeks.
+- $`\delta`$: 5 control coefficients, shared by the regions. One standard deviation of a control changes the baseline by about $`100 \cdot \delta`$ percent.
+
+**5. Likelihood.** Observed orders around expected orders, Student-t on the square-root scale with one noise level per region:
+
+```math
+\large
+\sqrt{\mathrm{orders}_{t,g}} \;\sim\; \mathrm{StudentT}\left(\nu = 4, \;\; \sqrt{\mu_{t,g}}, \;\; \sigma_g\right)
+```
+
+- $`\mathrm{orders}_{t,g}`$: observed orders of region $`g`$ in week $`t`$.
+- $`\nu = 4`$: degrees of freedom, fixed. Heavy tails, so that a few unusual weeks do not pull the fit.
+- $`\sqrt{\mu_{t,g}}`$: centre of the distribution. The square root keeps the noise about equally wide for small and large regions.
+- $`\sigma_g`$: noise level of region $`g`$ on the square-root scale.
+
+**6. Priors.** Starting values from the published defaults of the cited libraries (sources as in parts 2 to 4):
+
+```math
+\large
+\begin{aligned}
+&m_c \;\sim\; \mathrm{Normal}\left(-\log\left(1 - 0.3\right), \;\; \sigma = 1.0\right) &\qquad\qquad &\tau_c \;\sim\; \mathrm{HalfNormal}\left(\sigma = 0.3\right) \\[28pt]
+&h_c \;\sim\; \mathrm{Normal}\left(\log\left(0.8 \cdot (1 - 0.3)\right), \;\; \sigma = 0.8\right) &\qquad\qquad &\varepsilon_{g,c} \;\sim\; \mathrm{Normal}\left(0, \;\; \sigma = 1\right) \\[28pt]
+&\alpha_c \;\sim\; \mathrm{Beta}\left(2, \; 6\right) &\qquad\qquad &\lambda_{g,k} \;\sim\; \mathrm{HalfNormal}\left(\sigma = \bar{y}_g\right) \\[28pt]
+&\gamma_j \;\sim\; \mathrm{Normal}\left(0, \;\; \sigma = 0.3\right) &\qquad\qquad &\delta_j \;\sim\; \mathrm{Normal}\left(0, \;\; \sigma = 0.1\right) \\[28pt]
+&\sigma_g \;\sim\; \mathrm{HalfNormal}\left(\sigma = 1\right)
+\end{aligned}
+```
+
+- $`\sigma`$ inside a distribution is its scale (standard deviation). For $`m_c`$ and $`h_c`$ it is on the log scale, which makes $`\mathrm{cost}`$ and $`\mathrm{half}`$ LogNormal: the cost around the blended cost, the half-saturation around $`0.8`$ of the largest week per head.
+- $`0.3`$ in the priors of $`m_c`$ and $`h_c`$ is the softening share explained below.
+- $`\bar{y}_g`$: mean weekly orders of region $`g`$ in the training weeks; $`k`$ is the knot (1 or 2).
+- $`\gamma_j`$, $`\delta_j`$: every entry of $`\gamma`$ and $`\delta`$ has the same prior.
+- $`\mathrm{Beta}(2, 6)`$ has mean $`0.25`$: most orders are expected soon after the spend.
+
+Spend is compared per head of population so that regions can share one curve shape per channel [11]. Both media priors are softened by a share of $`0.3`$ against the published starting values: the centre of $`\mathrm{cost}`$ is the blended cost divided by $`1 - 0.3`$ (so $`m_c`$ is centred on $`-\log(1 - 0.3)`$) (an order is expected to cost more), and the median of $`\mathrm{half}`$ is $`0.8 \cdot (1 - 0.3) = 0.56`$ of the largest week (saturation is expected earlier). The published values and their sources are in `docs/published_priors.json`.
+
+Inference: NUTS, 4 chains, 2,000 warm-up draws per chain, target acceptance 0.99. The fit on the building weeks (all weeks before the test weeks) keeps 3,000 draws per chain; the production fit on all 230 weeks, saved in `models/`, keeps 4,500. Fast point fits (`pm.find_MAP`) are used for model selection on the folds.
+
+Budget plans follow the fixed-budget policy of Meridian, Robyn and PyMC-Marketing [22], [23], [24]: equal marginal return on profit [21] under limits per budget, with the campaign calendar kept. Every plan is scored per posterior draw against today's plan, which gives three levels: very likely at least (5th percentile), expected (median) and if things go well (90th percentile).
 
 ## Repository layout
 
