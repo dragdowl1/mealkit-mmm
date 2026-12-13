@@ -2,8 +2,8 @@
 
 A hierarchical Bayesian marketing mix model (MMM) in plain PyMC. It estimates what five paid channels add to weekly orders in four Canadian regions, with diminishing returns, carry-over and partial pooling across regions, and turns the posterior into budget plans with ranges. The company (NorthPlate) is fictional and its orders and spend are simulated, so every estimate can be checked against the true effects stored by the simulator.
 
-- **Live demo:** _link to be added_
-- **Presentation:** _link to be added_
+- **Live demo:** [Interactive budget planing dashboard](https://draginda.org/portfolio_ds/assets/17_mmm/dashboard.html)
+- **Presentation:** [Technical summary](https://draginda.org/portfolio_ds/assets/17_mmm/presentation.html#1)
 
 This repository holds the modelling code only: the data simulator, the model, the notebooks and their saved results.
 
